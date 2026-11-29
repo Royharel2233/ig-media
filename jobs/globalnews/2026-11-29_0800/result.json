@@ -1,0 +1,48 @@
+{
+ "done": {
+  "post:single1_imports": {
+   "media_id": "18143120869712192",
+   "permalink": "https://www.instagram.com/p/DgUIUo4ACnW/"
+  },
+  "post:single2_starlink": {
+   "media_id": "18128235482304071",
+   "permalink": "https://www.instagram.com/p/DgUIZ0bAGg9/"
+  },
+  "post:summary": {
+   "media_id": "17966893488221335",
+   "permalink": "https://www.instagram.com/p/DgUIdmvgGsx/"
+  },
+  "threads:single1_imports": {
+   "media_id": "17939557869406928",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgUIgxfgCE1"
+  },
+  "threads:single2_starlink": {
+   "media_id": "18106023836640175",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgUIkwDgOBI"
+  },
+  "threads:summary": {
+   "media_id": "18137282293662667",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgUIoXMAJkk"
+  },
+  "story:single1_imports:1": {
+   "media_id": "18135090047499176"
+  },
+  "story:single2_starlink:1": {
+   "media_id": "18360060088171718"
+  },
+  "story:summary:1": {
+   "media_id": "18426537895152474"
+  },
+  "story:summary:2": {
+   "media_id": "17946662325091933"
+  },
+  "story:summary:3": {
+   "media_id": "17919737250521044"
+  },
+  "story:summary:4": {
+   "media_id": "18173834956465070"
+  }
+ },
+ "errors": [],
+ "complete": true
+}
