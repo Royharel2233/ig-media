@@ -1,0 +1,43 @@
+{
+ "done": {
+  "post:single1_anthropic_pause": {
+   "media_id": "17962932111266418",
+   "permalink": "https://www.instagram.com/p/DgX4m9bEcGb/"
+  },
+  "post:summary": {
+   "media_id": "18124660246998711",
+   "permalink": "https://www.instagram.com/p/DgX4tpikXA1/"
+  },
+  "threads:single1_anthropic_pause": {
+   "media_id": "18000442932024048",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgX4x0zkb19"
+  },
+  "threads:single2_nvidia_board": {
+   "media_id": "18032888879876294",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgX411mkbeO"
+  },
+  "threads:summary": {
+   "media_id": "18498683908105521",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgX44YxkRNq"
+  },
+  "story:single1_anthropic_pause:1": {
+   "media_id": "18210785893370664"
+  },
+  "story:single2_nvidia_board:1": {
+   "media_id": "17918042025281375"
+  },
+  "story:summary:1": {
+   "media_id": "18187196215428565"
+  },
+  "story:summary:2": {
+   "media_id": "18160715314468488"
+  },
+  "story:summary:3": {
+   "media_id": "18123428036318655"
+  }
+ },
+ "errors": [
+  "post:single2_nvidia_board: POST https://graph.instagram.com/v26.0/17841426850998559/media_publish -> HTTP 400: b'{\"error\":{\"message\":\"Media ID is not available\",\"type\":\"OAuthException\",\"code\":9007,\"error_subcode\":2207027,\"is_transient\":false,\"error_user_title\":\"Cannot Publish\",\"error_user_msg\":\"The media is not ready for publishing, please wait for a moment\",\"fbtrace_id\":\"Abent_RMzcqB594vQj_xw2P\"}}'"
+ ],
+ "complete": false
+}
