@@ -1,0 +1,57 @@
+{
+ "done": {
+  "post:single1_spacex_tesla": {
+   "media_id": "17944581297387399",
+   "permalink": "https://www.instagram.com/p/DgWtxq-kcmH/"
+  },
+  "post:single2_kospi": {
+   "media_id": "18113957567350828",
+   "permalink": "https://www.instagram.com/p/DgWt1ulEdxU/"
+  },
+  "post:summary": {
+   "media_id": "18030780716869487",
+   "permalink": "https://www.instagram.com/p/DgWt6dIkW8f/"
+  },
+  "threads:single1_spacex_tesla": {
+   "media_id": "18422525356082585",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgWt9_DEUqo"
+  },
+  "threads:single2_kospi": {
+   "media_id": "18129726571906196",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgWuBVMEVbe"
+  },
+  "threads:summary": {
+   "media_id": "18012778992005782",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgWuFdckfP5"
+  },
+  "story:single1_spacex_tesla:1": {
+   "media_id": "18113637668251541"
+  },
+  "story:single2_kospi:1": {
+   "media_id": "18122160056319251"
+  },
+  "story:summary:1": {
+   "media_id": "18123523123990786"
+  },
+  "story:summary:2": {
+   "media_id": "17876570931649475"
+  },
+  "story:summary:3": {
+   "media_id": "17915422374582876"
+  },
+  "story:summary:4": {
+   "media_id": "17998942178844038"
+  },
+  "story:summary:5": {
+   "media_id": "18353106355255634"
+  },
+  "story:summary:6": {
+   "media_id": "18144681721719596"
+  },
+  "story:summary:7": {
+   "media_id": "18136064623752893"
+  }
+ },
+ "errors": [],
+ "complete": true
+}
