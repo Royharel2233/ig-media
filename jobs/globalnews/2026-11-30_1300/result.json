@@ -1,0 +1,48 @@
+{
+ "done": {
+  "post:single1_anthropic_qld": {
+   "media_id": "18150956638498816",
+   "permalink": "https://www.instagram.com/p/DgXQDMgEe4_/"
+  },
+  "post:single2_binance_hk": {
+   "media_id": "17946691122375708",
+   "permalink": "https://www.instagram.com/p/DgXQH28EVKH/"
+  },
+  "post:summary": {
+   "media_id": "18131509801860503",
+   "permalink": "https://www.instagram.com/p/DgXQMztkae7/"
+  },
+  "threads:single1_anthropic_qld": {
+   "media_id": "18133463275830413",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgXQQt7EZL2"
+  },
+  "threads:single2_binance_hk": {
+   "media_id": "18154308070552468",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgXQUebkQX8"
+  },
+  "threads:summary": {
+   "media_id": "18143081317728142",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgXQX0rERZD"
+  },
+  "story:single1_anthropic_qld:1": {
+   "media_id": "17941786227122516"
+  },
+  "story:single2_binance_hk:1": {
+   "media_id": "18114123974246934"
+  },
+  "story:summary:1": {
+   "media_id": "17914791702579023"
+  },
+  "story:summary:2": {
+   "media_id": "17982495930148249"
+  },
+  "story:summary:3": {
+   "media_id": "18389114776227149"
+  },
+  "story:summary:4": {
+   "media_id": "18115248941567235"
+  }
+ },
+ "errors": [],
+ "complete": true
+}
