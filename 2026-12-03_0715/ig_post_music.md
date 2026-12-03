@@ -1,0 +1,1 @@
+No new Instagram posts with music credits this run (2026-12-03 07:15 IST). IG candidates excluded by class: wehavethedata Dgd324VN3jc (stat image, Buffett), DgdaSELmBca (RIP Warren meme/list); unusualwhales Dgdn--Vn4rw (headline roundup).
