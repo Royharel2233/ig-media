@@ -1,0 +1,37 @@
+{
+ "done": {
+  "post:single1_lg": {
+   "media_id": "18032514257885370",
+   "permalink": "https://www.instagram.com/p/DgouyqTFSCA/"
+  },
+  "post:single2_nsa": {
+   "media_id": "18080516030444731",
+   "permalink": "https://www.instagram.com/p/Dgou2bmFaT2/"
+  },
+  "post:single3_eisenkot": {
+   "media_id": "18164159719504611",
+   "permalink": "https://www.instagram.com/p/Dgou5duldKc/"
+  },
+  "threads:single2_nsa": {
+   "media_id": "18172057285468142",
+   "permalink": "https://www.threads.com/@globalnews.il/post/Dgou-2WlV9v"
+  },
+  "threads:single3_eisenkot": {
+   "media_id": "18095916740212662",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgovBzwFZSF"
+  },
+  "story:single1_lg:1": {
+   "media_id": "18108067235371358"
+  },
+  "story:single2_nsa:1": {
+   "media_id": "18100714619134512"
+  },
+  "story:single3_eisenkot:1": {
+   "media_id": "18121636142142343"
+  }
+ },
+ "errors": [
+  "threads:single1_lg: POST https://graph.threads.com/v1.0/me/threads_publish -> HTTP 400: b'{\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17947401717162076 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"Ajragv0JuUXA3wjrvp_8Req\"}}'"
+ ],
+ "complete": false
+}
