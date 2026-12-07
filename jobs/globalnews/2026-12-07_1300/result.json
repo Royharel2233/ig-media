@@ -1,0 +1,43 @@
+{
+ "done": {
+  "post:single1_mercedes": {
+   "media_id": "18036767399857395",
+   "permalink": "https://www.instagram.com/p/DgpRvODG1JI/"
+  },
+  "post:single2_woolworths": {
+   "media_id": "18118273439188014",
+   "permalink": "https://www.instagram.com/p/DgpRzP2G2s1/"
+  },
+  "post:summary": {
+   "media_id": "18101183963662931",
+   "permalink": "https://www.instagram.com/p/DgpR2fzGzq5/"
+  },
+  "threads:single2_woolworths": {
+   "media_id": "18039172220908429",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgpR8h7m4p3"
+  },
+  "threads:summary": {
+   "media_id": "17921544282262552",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DgpR_Xcm3xn"
+  },
+  "story:single1_mercedes:1": {
+   "media_id": "18140738608649986"
+  },
+  "story:single2_woolworths:1": {
+   "media_id": "18033014948877426"
+  },
+  "story:summary:1": {
+   "media_id": "18085773020341582"
+  },
+  "story:summary:2": {
+   "media_id": "18456708574121647"
+  },
+  "story:summary:3": {
+   "media_id": "18649599121008792"
+  }
+ },
+ "errors": [
+  "threads:single1_mercedes: POST https://graph.threads.com/v1.0/me/threads_publish -> HTTP 400: b'{\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17947444830162076 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"Aw6gqNfdMjKiHE0W-0kaFFi\"}}'"
+ ],
+ "complete": false
+}
