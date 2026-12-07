@@ -4,6 +4,7 @@ then publish carousels and stories to Instagram. Safe to re-run: finished items 
 import datetime, glob, json, os, subprocess, sys, time, traceback
 from common import ROOT, PAGES, pexels_image, ig, wait_container, raw_url, wait_public, log
 import render
+import reel
 import threads
 
 MAX_SLIDES = 10
@@ -63,7 +64,8 @@ def validate(job):
         if cap.count("#") > 5: errs.append(f"{p['name']}: more than 5 hashtags")
         n = len(p["images"]) if "images" in p else len(p.get("slides", []))
         if not 2 <= n <= MAX_SLIDES: errs.append(f"{p['name']}: {n} slides")
-        if p.get("type") not in ("single", "summary"): errs.append(f"{p['name']}: type must be single or summary")
+        if p.get("type") not in ("single", "summary", "reel"): errs.append(f"{p['name']}: type must be single, summary or reel")
+        if p.get("type") == "reel" and "images" in p: errs.append(f"{p['name']}: a reel is rendered from slides, not images")
         if threads.weight(p.get("threads_text", "")) > threads.LIMIT: errs.append(f"{p['name']}: threads_text over {threads.LIMIT}")
         for img in p.get("images", []) + p.get("story_images", []):
             if not img.lower().endswith((".jpg", ".jpeg")): errs.append(f"{p['name']}: {img} must be JPEG (Instagram rejects PNG)")
@@ -88,12 +90,19 @@ def build(job, media_rel):
             continue
         slides = [dict(s, photo=os.path.join(media, "photos", f"{s['photo']}.jpg")) for s in p["slides"]]
         pdir = os.path.join(media, p["name"])
-        render.run(slides, pdir, brand)
+        is_reel = p.get("type") == "reel"
+        render.run(slides, pdir, brand, reel=is_reel)
         n = len(slides)
         out[p["name"]] = {
             "feed": [f"{media_rel}/{p['name']}/feed_4x5/{i:02d}.jpg" for i in range(1, n + 1)],
             "story": [f"{media_rel}/{p['name']}/story_9x16/{i:02d}.jpg" for i in range(1, n + 1)],
         }
+        if is_reel:
+            frames = [os.path.join(pdir, "reel_9x16", f"{i:02d}.jpg") for i in range(1, n + 1)]
+            secs = reel.build(frames, p["slides"], os.path.join(pdir, "reel.mp4"))
+            log(f"{p['name']}: reel {secs}s")
+            out[p["name"]]["video"] = f"{media_rel}/{p['name']}/reel.mp4"
+            out[p["name"]]["cover"] = f"{media_rel}/{p['name']}/reel_9x16/01.jpg"
     return out
 
 
@@ -117,6 +126,17 @@ def publish_carousel(page, paths, caption):
         wait_container(page, k)
     cid = ig(page, "POST", "me/media", media_type="CAROUSEL", children=",".join(kids), caption=caption)["id"]
     wait_container(page, cid)
+    mid = ig(page, "POST", "me/media_publish", creation_id=cid)["id"]
+    link = ig(page, "GET", mid, fields="permalink").get("permalink")
+    return {"media_id": mid, "permalink": link}
+
+
+def publish_reel(page, video, cover, caption):
+    url = raw_url(video); wait_public(url)
+    curl = raw_url(cover); wait_public(curl)
+    cid = with_retry(lambda: ig(page, "POST", "me/media", media_type="REELS", video_url=url, cover_url=curl,
+                                caption=caption, share_to_feed="true"))["id"]
+    wait_container(page, cid, max_s=900)
     mid = ig(page, "POST", "me/media_publish", creation_id=cid)["id"]
     link = ig(page, "GET", mid, fields="permalink").get("permalink")
     return {"media_id": mid, "permalink": link}
@@ -161,6 +181,9 @@ def run_job(jobfile):
         dup = already_on_instagram(page, p["caption"])
         if dup:
             log("skip, already live:", dup); return dup
+        if p["type"] == "reel":
+            f = files[p["name"]]
+            return publish_reel(page, f["video"], f["cover"], p["caption"])
         return publish_carousel(page, files[p["name"]]["feed"], p["caption"])
 
     plan = []
@@ -172,7 +195,7 @@ def run_job(jobfile):
     if job.get("stories", True):
         for p in job["posts"]:
             st = files[p["name"]]["story"]
-            frames = st[:1] if p["type"] == "single" else st[:-1]   # summary: every slide except the CTA
+            frames = st[:-1] if p["type"] == "summary" else st[:1]   # summary: every slide except the CTA
             for i, path in enumerate(frames, 1):
                 plan.append((f"story:{p['name']}:{i}", lambda path=path: publish_story(page, path)))
 

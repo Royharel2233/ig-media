@@ -51,12 +51,12 @@ def bg(path, w, h, text_top, blur=0):
     return Image.composite(Image.new("RGB", (w, h), (8, 10, 18)), im, grad)
 
 
-def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand):
+def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand, mr=84, ml=84, fill=0.7):
     kind = s.get("kind", "fact")
     head = FIX(s["head"]); subs = [FIX(p) for p in s.get("sub", [])]
     kicker = s.get("kicker"); source = s.get("source")
     d = ImageDraw.Draw(Image.new("RGB", (w, h)))
-    margin = 84; maxw = w - margin * 2 - 30; brand_h = 90
+    margin = ml; maxw = w - ml - mr - 30; brand_h = 90
     avail = h - top_safe - bottom_safe - brand_h
     hs, ps = SIZES[kind]
     while True:
@@ -67,10 +67,10 @@ def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand):
         sf = font(30, "Regular"); sls = wrap(d, FIX(source), sf, maxw) if source else []
         slh = (34 + len(sls) * 42) if source else 0
         total = klh + len(hl) * hlh + sum(30 + len(p) * plh for p in pls) + slh
-        if total <= avail * 0.7 or hs <= 44:
+        if total <= avail * fill or hs <= 44:
             break
         hs -= 4; ps = max(34, ps - 1)
-    right = w - margin
+    right = w - mr
     y = h - bottom_safe - brand_h - total - 30
     img = bg(s["photo"], w, h, y, s.get("blur", 0)); d = ImageDraw.Draw(img)
     if kicker:
@@ -96,8 +96,12 @@ def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand):
     img.save(os.path.join(outdir, f"{idx:02d}.jpg"), quality=92)
 
 
-def run(slides, out, brand):
-    """Renders every slide in both formats: feed 4:5 and story/reel 9:16."""
+def run(slides, out, brand, reel=False):
+    """Renders every slide in both formats: feed 4:5 and story 9:16.
+    reel=True also renders reel_9x16: text kept inside the Reels safe zone (nothing below y=1440,
+    nothing above y=230, the right 200 px left clear for the like/comment/share rail)."""
     for i, s in enumerate(slides, 1):
         render(s, i, 1080, 1350, 70, 120, os.path.join(out, "feed_4x5"), brand)
         render(s, i, 1080, 1920, 420, 260, os.path.join(out, "story_9x16"), brand)
+        if reel:
+            render(s, i, 1080, 1920, 480, 230, os.path.join(out, "reel_9x16"), brand, mr=200, ml=84, fill=0.62)
