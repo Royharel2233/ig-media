@@ -98,8 +98,7 @@ def build(job, media_rel):
             "story": [f"{media_rel}/{p['name']}/story_9x16/{i:02d}.jpg" for i in range(1, n + 1)],
         }
         if is_reel:
-            frames = [os.path.join(pdir, "reel_9x16", f"{i:02d}.jpg") for i in range(1, n + 1)]
-            secs = reel.build(frames, p["slides"], os.path.join(pdir, "reel.mp4"))
+            secs = reel.build(slides, brand, os.path.join(pdir, "reel.mp4"))
             log(f"{p['name']}: reel {secs}s")
             out[p["name"]]["video"] = f"{media_rel}/{p['name']}/reel.mp4"
             out[p["name"]]["cover"] = f"{media_rel}/{p['name']}/reel_9x16/01.jpg"

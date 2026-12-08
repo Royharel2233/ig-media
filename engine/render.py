@@ -31,12 +31,18 @@ def wrap(draw, text, f, maxw):
     return lines
 
 
-def bg(path, w, h, text_top, blur=0):
+def photo(path, w, h, blur=0, scale=1.0):
+    """The cover-cropped, slightly desaturated photo, optionally oversized by scale for a zoom."""
+    W, H = int(w * scale), int(h * scale)
     im = Image.open(path).convert("RGB")
-    im = ImageOps.fit(im, (w, h), Image.LANCZOS, centering=(0.5, 0.4))
+    im = ImageOps.fit(im, (W, H), Image.LANCZOS, centering=(0.5, 0.4))
     if blur:
         im = im.filter(ImageFilter.GaussianBlur(blur))
-    im = ImageEnhance.Color(im).enhance(0.85)
+    return ImageEnhance.Color(im).enhance(0.85)
+
+
+def shade(w, h, text_top):
+    """Alpha mask of the dark overlay: light at the top, ~232 from just above the text block down."""
     grad = Image.new("L", (1, h))
     start = text_top - 380
     for y in range(h):
@@ -47,16 +53,23 @@ def bg(path, w, h, text_top, blur=0):
         else:
             a = 232
         grad.putpixel((0, y), a)
-    grad = grad.resize((w, h))
-    return Image.composite(Image.new("RGB", (w, h), (8, 10, 18)), im, grad)
+    return grad.resize((w, h))
 
 
-def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand, mr=84, ml=84, fill=0.7):
+DARK = (8, 10, 18)
+
+
+def bg(path, w, h, text_top, blur=0):
+    return Image.composite(Image.new("RGB", (w, h), DARK), photo(path, w, h, blur), shade(w, h, text_top))
+
+
+def layout(s, w, h, bottom_safe, top_safe, brand, mr=84, ml=84, fill=0.7):
+    """Fits the text block and returns everything needed to draw it (no drawing here)."""
     kind = s.get("kind", "fact")
     head = FIX(s["head"]); subs = [FIX(p) for p in s.get("sub", [])]
     kicker = s.get("kicker"); source = s.get("source")
     d = ImageDraw.Draw(Image.new("RGB", (w, h)))
-    margin = ml; maxw = w - ml - mr - 30; brand_h = 90
+    maxw = w - ml - mr - 30; brand_h = 90
     avail = h - top_safe - bottom_safe - brand_h
     hs, ps = SIZES[kind]
     while True:
@@ -70,28 +83,56 @@ def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand, mr=84, ml=84, fil
         if total <= avail * fill or hs <= 44:
             break
         hs -= 4; ps = max(34, ps - 1)
-    right = w - mr
-    y = h - bottom_safe - brand_h - total - 30
-    img = bg(s["photo"], w, h, y, s.get("blur", 0)); d = ImageDraw.Draw(img)
-    if kicker:
-        d.text((right, y), kicker, font=kf, fill=RED, anchor="ra", direction="rtl", language="he"); y += klh
-    d.rectangle([right + 14, y + int(hlh * .16), right + 22, y + len(hl) * hlh - int(hlh * .16)], fill=RED)
-    for line in hl:
-        d.text((right, y), line, font=hf, fill=(255, 255, 255), anchor="ra", direction="rtl", language="he"); y += hlh
-    for p in pls:
+    top = h - bottom_safe - brand_h - total - 30
+    return dict(w=w, h=h, ml=ml, right=w - mr, top=top, bottom_safe=bottom_safe, brand=brand,
+                kicker=kicker, kf=kf, klh=klh, hl=hl, hf=hf, hlh=hlh, pls=pls, pf=pf, plh=plh,
+                sls=sls, sf=sf, blur=s.get("blur", 0))
+
+
+def head_words(L):
+    return sum(len(line.split(" ")) for line in L["hl"])
+
+
+def draw_text(d, L, words=None, subs=None):
+    """Draws kicker, heading, sub lines, source and the brand footer.
+    words: how many heading words to show (None = all). subs: how many sub lines to show (None = all,
+    the source line comes with the last one). Partial lines keep their final position: a right-anchored
+    RTL prefix sits exactly where it sits in the full line."""
+    right, y, hlh = L["right"], L["top"], L["hlh"]
+    if L["kicker"]:
+        d.text((right, y), L["kicker"], font=L["kf"], fill=RED, anchor="ra", direction="rtl", language="he"); y += L["klh"]
+    d.rectangle([right + 14, y + int(hlh * .16), right + 22, y + len(L["hl"]) * hlh - int(hlh * .16)], fill=RED)
+    left = head_words(L) if words is None else words
+    for line in L["hl"]:
+        ws = line.split(" ")
+        if left > 0:
+            d.text((right, y), " ".join(ws[:left]), font=L["hf"], fill=(255, 255, 255), anchor="ra", direction="rtl", language="he")
+        left -= len(ws); y += hlh
+    all_sub = [ln for p in L["pls"] for ln in p]
+    shown = len(all_sub) if subs is None else subs
+    k = 0
+    for p in L["pls"]:
         y += 30
         for line in p:
-            d.text((right, y), line, font=pf, fill=(228, 228, 232), anchor="ra", direction="rtl", language="he"); y += plh
-    if source:
+            if k < shown:
+                d.text((right, y), line, font=L["pf"], fill=(228, 228, 232), anchor="ra", direction="rtl", language="he")
+            k += 1; y += L["plh"]
+    if L["sls"] and shown >= len(all_sub):
         y += 34
-        for line in sls:
-            d.text((right, y), line, font=sf, fill=(165, 168, 178), anchor="ra", direction="rtl", language="he"); y += 42
-    by = h - bottom_safe - 40; bf = font(34, "Black")
-    tw = d.textlength(brand, font=bf, direction="rtl", language="he")
-    d.text((right, by), brand, font=bf, fill=(255, 255, 255), anchor="rm", direction="rtl", language="he")
+        for line in L["sls"]:
+            d.text((right, y), line, font=L["sf"], fill=(165, 168, 178), anchor="ra", direction="rtl", language="he"); y += 42
+    by = L["h"] - L["bottom_safe"] - 40; bf = font(34, "Black")
+    tw = d.textlength(L["brand"], font=bf, direction="rtl", language="he")
+    d.text((right, by), L["brand"], font=bf, fill=(255, 255, 255), anchor="rm", direction="rtl", language="he")
     cx = right - tw - 22
     d.ellipse([cx - 9, by - 9, cx + 9, by + 9], fill=RED)
-    d.line([margin, by, cx - 26, by], fill=(255, 255, 255), width=2)
+    d.line([L["ml"], by, cx - 26, by], fill=(255, 255, 255), width=2)
+
+
+def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand, mr=84, ml=84, fill=0.7):
+    L = layout(s, w, h, bottom_safe, top_safe, brand, mr, ml, fill)
+    img = bg(s["photo"], w, h, L["top"], L["blur"])
+    draw_text(ImageDraw.Draw(img), L)
     os.makedirs(outdir, exist_ok=True)
     img.save(os.path.join(outdir, f"{idx:02d}.jpg"), quality=92)
 

@@ -1,41 +1,110 @@
-"""Turns rendered reel_9x16 slides into a silent-audio MP4 Reel (H.264 + AAC, 30 fps, 1080x1920).
-Each slide holds for a time based on its word count (cover <= 2.5 s, other beats 2.5-4 s, the CTA 3 s),
-with a slow push-in so the frame is never static and a 0.35 s crossfade between slides."""
+"""Turns reel slides into a silent-audio MP4 Reel (H.264 + AAC, 30 fps, 1080x1920).
+
+Changed 2026-12-08 after the first Reels reached 3 accounts: a still card with a slow push-in is the
+pattern every flop in Ootto's virality data shares ("frame 0 must already move, the claim lands word by
+word around 1.2-1.6 s"). Now:
+- the cover photo starts 16% zoomed in and pulls back fast (ease-out), so frame 0 is already moving;
+- the kicker and the brand are there from frame 0, the heading lands word by word, then the sub lines;
+- the other slides push in slowly and build their heading word by word too;
+- 0.3 s crossfades between slides.
+The text stays still and sharp; only the photo moves under it. Frames are drawn with Pillow (same
+layout as the carousel renderer) and piped to ffmpeg."""
 import os, subprocess
+from PIL import Image, ImageDraw
+import render
 
 FPS = 30
-XF = 0.35
+XF = 0.3
+W, H = 1080, 1920
+BOTTOM, TOP = 820, 230          # same safe zone as render.run(reel=True)
 
 
-def duration(slide, idx, n):
+def timeline(L, idx, n):
+    """Returns (duration, word_times, sub_times) for one slide, in seconds from the slide start."""
+    nw = render.head_words(L)
+    nsub = sum(len(p) for p in L["pls"])
     if idx == 0:
-        return 2.5                                   # the hook has to land inside ~3 s
-    if idx == n - 1:
-        return 3.0
-    words = len((slide.get("head", "") + " " + " ".join(slide.get("sub", []))).split())
-    return max(2.5, min(4.0, 1.0 + words / 4.0))     # ~4 words/s reading speed, beats <= 4 s
+        start, step = 0.15, 0.22     # 6 words land by ~1.5 s
+    else:
+        start, step = 0.10 + XF, 0.16
+    wt = [start + k * step for k in range(nw)]
+    s0 = wt[-1] + 0.35 if wt else start
+    st = [s0 + k * 0.3 for k in range(nsub)]
+    done = st[-1] if st else s0
+    words = nw + sum(len(" ".join(p).split()) for p in L["pls"])
+    if idx == 0:
+        dur = max(2.6, done + 1.0)
+    elif idx == n - 1:
+        dur = max(3.0, done + 1.6)
+    else:
+        dur = max(2.5, min(4.5, done + 0.6 + words / 6.0))
+    return dur, wt, st
 
 
-def build(frames, slides, out_mp4):
-    n = len(frames)
-    durs = [duration(s, i, n) for i, s in enumerate(slides)]
-    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
-    for f, d in zip(frames, durs):
-        cmd += ["-loop", "1", "-t", f"{d + XF:.2f}", "-i", f]
-    cmd += ["-f", "lavfi", "-t", f"{sum(durs) + XF:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
-    fc = []
-    for i, d in enumerate(durs):
-        frames_n = int((d + XF) * FPS)
-        # scale up first so the zoom is smooth, push in 1.00 -> 1.05 over the slide
-        fc.append(f"[{i}:v]scale=2160:3840,zoompan=z='1+0.05*on/{frames_n}':x='iw/2-(iw/zoom/2)':"
-                  f"y='ih/2-(ih/zoom/2)':d={frames_n}:s=1080x1920:fps={FPS},setsar=1,format=yuv420p[v{i}]")
-    last, t = "v0", durs[0]
-    for i in range(1, n):
-        fc.append(f"[{last}][v{i}]xfade=transition=fade:duration={XF}:offset={t - XF:.2f}[x{i}]")
-        last, t = f"x{i}", t + durs[i] - XF
-    cmd += ["-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", f"{n}:a",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS),
-            "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out_mp4]
+def ease(x):
+    x = min(max(x, 0.0), 1.0)
+    return 1 - (1 - x) ** 3
+
+
+def prepare(s, idx, n, brand):
+    L = render.layout(s, W, H, BOTTOM, TOP, brand, mr=84, ml=84, fill=0.75)
+    dur, wt, st = timeline(L, idx, n)
+    big = render.photo(s["photo"], W, H, s.get("blur", 0), scale=1.18)
+    mask = render.shade(W, H, L["top"])
+    dark = Image.new("RGB", (W, H), render.DARK)
+    cache = {}
+
+    def overlay(words, subs):
+        key = (words, subs)
+        if key not in cache:
+            o = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            render.draw_text(ImageDraw.Draw(o), L, words=words, subs=subs)
+            cache[key] = o
+        return cache[key]
+
+    def zoom(t):
+        if idx == 0:
+            return 1.16 - 0.14 * ease(t / 1.6) - 0.02 * (t / dur)   # fast pull-back, then a slow drift
+        return 1.0 + 0.06 * (t / dur)
+
+    def frame(t):
+        z = zoom(t)
+        bw, bh = big.size
+        cw, ch = bw / z, bh / z                     # z=1 shows the whole photo, like the still frame
+        x0, y0 = (bw - cw) / 2, (bh - ch) * 0.4
+        ph = big.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+        im = Image.composite(dark, ph, mask).convert("RGBA")
+        words = sum(1 for x in wt if x <= t)
+        subs = sum(1 for x in st if x <= t)
+        return Image.alpha_composite(im, overlay(words, subs)).convert("RGB")
+
+    return dur, frame
+
+
+def build(slides, brand, out_mp4):
+    """slides: job slides with local photo paths. Returns the length in seconds."""
+    n = len(slides)
+    parts = [prepare(s, i, n, brand) for i, s in enumerate(slides)]
+    total = sum(d for d, _ in parts) - XF * (n - 1)
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
-    subprocess.run(cmd, check=True)
-    return round(t + XF, 1)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error",
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo",
+           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out_mp4]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    starts, t0 = [], 0.0
+    for d, _ in parts:
+        starts.append(t0); t0 += d - XF
+    for k in range(int(total * FPS)):
+        t = k / FPS
+        i = max(j for j in range(n) if starts[j] <= t)
+        im = parts[i][1](t - starts[i])
+        if i > 0 and t - starts[i] < XF:      # blend from the previous slide into this one
+            prev = parts[i - 1][1](t - starts[i - 1])
+            im = Image.blend(prev, im, (t - starts[i]) / XF)
+        p.stdin.write(im.tobytes())
+    p.stdin.close()
+    if p.wait() != 0:
+        raise RuntimeError("ffmpeg failed")
+    return round(total, 1)
