@@ -98,10 +98,11 @@ def render(s, idx, w, h, bottom_safe, top_safe, outdir, brand, mr=84, ml=84, fil
 
 def run(slides, out, brand, reel=False):
     """Renders every slide in both formats: feed 4:5 and story 9:16.
-    reel=True also renders reel_9x16: text kept inside the Reels safe zone (nothing below y=1440,
-    nothing above y=230, the right 200 px left clear for the like/comment/share rail)."""
+    reel=True also renders reel_9x16: same right margin (84) as the carousels so the text stays flush right,
+    and the block is lifted so it ends around y=1060, above the like/comment/share rail and the caption
+    (changed 2026-12-08: the 200 px right margin made the text look off-center in the feed)."""
     for i, s in enumerate(slides, 1):
         render(s, i, 1080, 1350, 70, 120, os.path.join(out, "feed_4x5"), brand)
         render(s, i, 1080, 1920, 420, 260, os.path.join(out, "story_9x16"), brand)
         if reel:
-            render(s, i, 1080, 1920, 480, 230, os.path.join(out, "reel_9x16"), brand, mr=200, ml=84, fill=0.62)
+            render(s, i, 1080, 1920, 820, 230, os.path.join(out, "reel_9x16"), brand, mr=84, ml=84, fill=0.75)
