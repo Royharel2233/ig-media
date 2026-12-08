@@ -1,4 +1,4 @@
-"""Turns reel slides into a silent-audio MP4 Reel (H.264 + AAC, 30 fps, 1080x1920).
+"""Turns reel slides into an MP4 Reel with the page jingle (H.264 + AAC, 30 fps, 1080x1920).
 
 Changed 2026-12-08 after the first Reels reached 3 accounts: a still card with a slow push-in is the
 pattern every flop in Ootto's virality data shares ("frame 0 must already move, the claim lands word by
@@ -17,6 +17,8 @@ FPS = 30
 XF = 0.3
 W, H = 1080, 1920
 BOTTOM, TOP = 820, 230          # same safe zone as render.run(reel=True)
+ASSETS = os.path.join(os.path.dirname(__file__), "..", "assets", "jingle")
+JINGLE, END = os.path.join(ASSETS, "main.wav"), os.path.join(ASSETS, "end.wav")   # made by make_jingle.py
 
 
 def timeline(L, idx, n):
@@ -88,10 +90,19 @@ def build(slides, brand, out_mp4):
     total = sum(d for d, _ in parts) - XF * (n - 1)
     os.makedirs(os.path.dirname(out_mp4), exist_ok=True)
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
-           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo",
-           "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", out_mp4]
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
+    if os.path.exists(JINGLE) and os.path.exists(END):
+        # the page's own jingle: sting from t=0, bed trimmed to the video, closing hit on the last ~1.2 s
+        end_at = max(0.0, total - 1.2)
+        cmd += ["-i", JINGLE, "-i", END, "-filter_complex",
+                f"[1:a]atrim=0:{total:.2f},afade=t=out:st={end_at:.2f}:d=1.0[a1];"
+                f"[2:a]adelay={int(end_at * 1000)}|{int(end_at * 1000)}[a2];"
+                f"[a1][a2]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+                "-map", "0:v", "-map", "[a]"]
+    else:
+        cmd += ["-f", "lavfi", "-t", f"{total:.2f}", "-i", "anullsrc=r=44100:cl=stereo", "-map", "0:v", "-map", "1:a"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-t", f"{total:.2f}", "-movflags", "+faststart", out_mp4]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     starts, t0 = [], 0.0
     for d, _ in parts:
