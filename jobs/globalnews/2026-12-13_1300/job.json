@@ -1,0 +1,84 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-13_1300",
+ "stories": true,
+ "posts": [
+  {
+   "name": "reel_airline_leak",
+   "type": "reel",
+   "caption": "גם אתם טסים בוויז אייר?\n\nוויז אייר, שמפעילה עשרות טיסות שבועיות מנתב\"ג, זיהתה ב-10 בדצמבר גישה לא מורשית לחשבונות של חלק מהלקוחות. נחשפו כתובות מייל, ולפי החברה גם גיבוב (hash) של הסיסמה, לא הסיסמה עצמה ולא פרטי כרטיס אשראי. החברה לא מסרה כמה חשבונות. ההמלצה שלה: להחליף סיסמה, וגם בכל אתר אחר שבו השתמשתם באותה סיסמה.\n\nבנפרד, פריצה לספקית התשלומים APEXX מלונדון חשפה כ-500 אלף נוסעי ריינאייר וכ-75 אלף נוסעי Jet2: שמות, פרטי קשר ומספרי הזמנה. פרטי תשלום נחשפו רק אצל 23 לקוחות Jet2.\n\nאין כאן מספר בשקלים: ההשפעה בישראל היא על לקוחות וויז אייר וכל מי שהזמין ריינאייר או Jet2 לטיסה באירופה. הסכנה הממשית היא פישינג: הודעה שנראית אמינה כי יש בה את מספר ההזמנה שלכם. ריינאייר: \"לעולם לא נבקש מספר כרטיס מלא או קוד אבטחה במייל, בהודעה או בטלפון\".\n\nדליפת מידע, אבטחת סייבר, טיסות לחו\"ל: שלחו למי שטס בוויז אייר השנה.\n\nמקורות: Reuters דרך ג'רוזלם פוסט, BleepingComputer, Security Affairs\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#סייבר #טיסות",
+   "threads_text": "טסים בוויז אייר? החליפו סיסמה.\nוויז אייר זיהתה ב-10 בדצמבר גישה לא מורשית לחשבונות של חלק מהלקוחות: מיילים וגיבוב סיסמאות, בלי כרטיסי אשראי. בנפרד, פריצה לספקית התשלומים APEXX חשפה כ-575 אלף נוסעי ריינאייר ו-Jet2: שמות, פרטי קשר ומספרי הזמנה.\nהיזהרו מהודעות עם מספר ההזמנה שלכם שמבקשות פרטי תשלום.\nמקורות: Reuters, BleepingComputer, Security Affairs",
+   "calc": {
+    "inputs": {
+     "ryanair_passengers": "~500,000",
+     "jet2_customers": "~75,000",
+     "jet2_payment_details": 23,
+     "virgin_atlantic": "~100",
+     "wizz_air_accounts": "not disclosed"
+    },
+    "sources": [
+     "https://www.jpost.com/international/article-917905",
+     "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+     "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html",
+     "https://www.calcalist.co.il/local_news/article/hjazxz300me"
+    ],
+    "formula": "500,000 + 75,000 = 575,000 (Reuters: 'more than 575,000')",
+    "result": "No honest shekel number: no cost or compensation was reported. Israel effect used instead: Wizz Air (dozens of weekly TLV flights, Calcalist Sep 2026) asks customers to change passwords; phishing risk using booking references."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 16926515,
+     "kicker": "סייבר · טיסות",
+     "head": "טסים בוויז אייר? החליפו סיסמה",
+     "sub": [
+      "פריצה לחשבונות לקוחות ב-10 בדצמבר"
+     ]
+    },
+    {
+     "photo": 29688602,
+     "head": "575 אלף נוסעים נחשפו",
+     "sub": [
+      "ריינאייר כ-500 אלף, Jet2 כ-75 אלף",
+      "דרך ספקית התשלומים APEXX"
+     ]
+    },
+    {
+     "photo": 6633599,
+     "head": "שם, טלפון, מספר הזמנה",
+     "sub": [
+      "פרטי קשר ומספרי הזמנה דלפו",
+      "אשראי: רק אצל 23 לקוחות Jet2"
+     ]
+    },
+    {
+     "photo": 3538283,
+     "head": "בוויז אייר: אירוע נפרד",
+     "sub": [
+      "נחשפו מיילים וגיבוב של סיסמאות",
+      "לא הסיסמאות עצמן ולא כרטיסי אשראי"
+     ]
+    },
+    {
+     "photo": 4174746,
+     "head": "הודעה עם מספר ההזמנה?",
+     "sub": [
+      "ריינאייר: לא נבקש מספר כרטיס מלא",
+      "היכנסו לאפליקציה בעצמכם, לא מקישור"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 16926515,
+     "blur": 14,
+     "head": "החליפו סיסמה היום",
+     "sub": [
+      "וגם בכל אתר עם אותה סיסמה",
+      "שלחו למי שטס בוויז השנה"
+     ],
+     "source": "מקורות: Reuters, BleepingComputer, Security Affairs"
+    }
+   ]
+  }
+ ]
+}
