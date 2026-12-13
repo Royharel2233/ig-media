@@ -8,6 +8,12 @@ import datetime, json, os, re, sys
 from common import ROOT, PAGES, ig, log
 
 METRICS = ["reach", "views", "likes", "comments", "shares", "saved", "total_interactions"]
+# Extra signals for the 2026-12-13 test (see CLAUDE.md). Fetched only for posts younger than EXTRA_DAYS to
+# stay inside the API rate limit. A metric Instagram does not offer for this media type or token is skipped
+# and listed once under "Metrics not available", so the table shows what is really measured.
+REEL_EXTRA = ["ig_reels_avg_watch_time", "reels_skip_rate", "follows", "profile_visits"]
+FEED_EXTRA = ["follows", "profile_visits"]
+EXTRA_DAYS = 21
 
 
 def boosted_from_file():
@@ -46,6 +52,22 @@ def media_insights(page, mid):
         return out, errs
 
 
+def extra_insights(page, mid, metrics):
+    """Batch call first; on rejection one call per metric. Returns (values, unavailable metric names)."""
+    try:
+        data = ig(page, "GET", f"{mid}/insights", metric=",".join(metrics))["data"]
+        return {d["name"]: (d.get("values") or [{}])[0].get("value", d.get("total_value", {}).get("value")) for d in data}, []
+    except Exception:
+        out, missing = {}, []
+        for m in metrics:
+            try:
+                d = ig(page, "GET", f"{mid}/insights", metric=m)["data"][0]
+                out[m] = (d.get("values") or [{}])[0].get("value", d.get("total_value", {}).get("value"))
+            except Exception:
+                missing.append(m)
+        return out, missing
+
+
 def ads_on(page, mid):
     try:
         r = ig(page, "GET", mid, fields="boost_ads_list")
@@ -69,6 +91,11 @@ def run_page(page, boosted_codes):
         api_boost = ads_on(page, m["id"])
         ts = datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
         reach = ins.get("reach") or 0
+        missing = []
+        if (now - ts).total_seconds() < EXTRA_DAYS * 86400:
+            is_reel = (m.get("media_product_type") == "REELS")
+            extra, missing = extra_insights(page, m["id"], REEL_EXTRA if is_reel else FEED_EXTRA)
+            ins.update(extra)
         posts.append({
             "id": m["id"], "shortcode": code, "permalink": m.get("permalink"), "posted": m["timestamp"],
             "age_days": round((now - ts).total_seconds() / 86400, 1),
@@ -79,6 +106,8 @@ def run_page(page, boosted_codes):
             **ins,
             "shares_per_1k_reach": rate(ins.get("shares", 0), reach),
             "saves_per_1k_reach": rate(ins.get("saved", 0), reach),
+            "follows_per_1k_reach": rate(ins.get("follows") or 0, reach) if "follows" in ins else None,
+            "unavailable": missing,
             "errors": errs,
         })
     return {"updated": now.isoformat(timespec="minutes"), "username": me.get("username"),
@@ -86,12 +115,15 @@ def run_page(page, boosted_codes):
 
 
 def table(rows):
-    head = "| posted | post | reach | views | likes | comm. | shares | saves | shares/1k | saves/1k |\n|---|---|---|---|---|---|---|---|---|---|\n"
+    head = ("| posted | post | reach | views | likes | comm. | shares | saves | shares/1k | saves/1k "
+            "| skip % | avg watch s | follows | profile visits |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
     f = lambda v: "" if v is None else str(v)
+    watch = lambda v: "" if v is None else str(round(v / 1000, 1))   # API gives milliseconds
     return head + "".join(
         f"| {p['posted'][:10]} | [{p['title'].replace('|', '/')}]({p['permalink']}) | {f(p.get('reach'))} | {f(p.get('views'))} | "
         f"{f(p.get('likes'))} | {f(p.get('comments'))} | {f(p.get('shares'))} | {f(p.get('saved'))} | "
-        f"{f(p['shares_per_1k_reach'])} | {f(p['saves_per_1k_reach'])} |\n" for p in rows)
+        f"{f(p['shares_per_1k_reach'])} | {f(p['saves_per_1k_reach'])} | {f(p.get('reels_skip_rate'))} | "
+        f"{watch(p.get('ig_reels_avg_watch_time'))} | {f(p.get('follows'))} | {f(p.get('profile_visits'))} |\n" for p in rows)
 
 
 def write_md(page, s):
@@ -109,6 +141,10 @@ def write_md(page, s):
         md += ["\n## Boosted (paid reach, not comparable)\n", table(boosted)]
     if young:
         md.append(f"\nStill growing (< 2 days): {', '.join(p['shortcode'] for p in young)}\n")
+    unavailable = sorted({m for p in s["posts"] for m in p.get("unavailable", [])})
+    if unavailable:
+        md.append(f"\nMetrics not available from the API for some posts (blank in the table): {', '.join(unavailable)}. "
+                  f"Extra metrics are fetched only for posts younger than {EXTRA_DAYS} days.\n")
     if errs:
         md += ["\n## API errors\n"] + [f"- {e}\n" for e in errs]
     open(os.path.join(ROOT, "history", f"{page}-stats.md"), "w", encoding="utf-8").write("".join(md))

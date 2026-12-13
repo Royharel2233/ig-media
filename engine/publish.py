@@ -66,6 +66,7 @@ def validate(job):
         if not 2 <= n <= MAX_SLIDES: errs.append(f"{p['name']}: {n} slides")
         if p.get("type") not in ("single", "summary", "reel"): errs.append(f"{p['name']}: type must be single, summary or reel")
         if p.get("type") == "reel" and "images" in p: errs.append(f"{p['name']}: a reel is rendered from slides, not images")
+        if p.get("trial") and p.get("type") != "reel": errs.append(f"{p['name']}: trial is only for type reel")
         if threads.weight(p.get("threads_text", "")) > threads.LIMIT: errs.append(f"{p['name']}: threads_text over {threads.LIMIT}")
         for img in p.get("images", []) + p.get("story_images", []):
             if not img.lower().endswith((".jpg", ".jpeg")): errs.append(f"{p['name']}: {img} must be JPEG (Instagram rejects PNG)")
@@ -130,15 +131,32 @@ def publish_carousel(page, paths, caption):
     return {"media_id": mid, "permalink": link}
 
 
-def publish_reel(page, video, cover, caption):
+TRIAL_PARAMS = json.dumps({"graduation_strategy": "SS_PERFORMANCE"})
+
+
+def publish_reel(page, video, cover, caption, trial=False):
+    """trial=True publishes a Trial Reel: shown to non-followers first, shared to everyone automatically
+    if it performs (SS_PERFORMANCE). If Instagram rejects trial_params (account not eligible),
+    the Reel is published as a normal Reel and the result says so."""
     url = raw_url(video); wait_public(url)
     curl = raw_url(cover); wait_public(curl)
-    cid = with_retry(lambda: ig(page, "POST", "me/media", media_type="REELS", video_url=url, cover_url=curl,
-                                caption=caption, share_to_feed="true"))["id"]
+    base = dict(media_type="REELS", video_url=url, cover_url=curl, caption=caption)
+    note = None
+    if trial:
+        try:
+            cid = with_retry(lambda: ig(page, "POST", "me/media", trial_params=TRIAL_PARAMS, **base))["id"]
+        except RuntimeError as e:
+            note = f"trial_params rejected, published as a normal Reel: {str(e)[:200].split('access_token')[0]}"
+            log(note); trial = False
+    if not trial:
+        cid = with_retry(lambda: ig(page, "POST", "me/media", share_to_feed="true", **base))["id"]
     wait_container(page, cid, max_s=900)
     mid = ig(page, "POST", "me/media_publish", creation_id=cid)["id"]
     link = ig(page, "GET", mid, fields="permalink").get("permalink")
-    return {"media_id": mid, "permalink": link}
+    out = {"media_id": mid, "permalink": link, "trial": trial}
+    if note:
+        out["note"] = note
+    return out
 
 
 def publish_story(page, path):
@@ -182,7 +200,7 @@ def run_job(jobfile):
             log("skip, already live:", dup); return dup
         if p["type"] == "reel":
             f = files[p["name"]]
-            return publish_reel(page, f["video"], f["cover"], p["caption"])
+            return publish_reel(page, f["video"], f["cover"], p["caption"], trial=bool(p.get("trial")))
         return publish_carousel(page, files[p["name"]]["feed"], p["caption"])
 
     plan = []
@@ -193,6 +211,8 @@ def run_job(jobfile):
             plan.append(("threads:" + p["name"], lambda p=p: threads.publish(page, p, files[p["name"]]["feed"])))
     if job.get("stories", True):
         for p in job["posts"]:
+            if p.get("trial"):   # a Trial Reel is for non-followers first: no story to followers
+                continue
             st = files[p["name"]]["story"]
             frames = st[:-1] if p["type"] == "summary" else st[:1]   # summary: every slide except the CTA
             for i, path in enumerate(frames, 1):

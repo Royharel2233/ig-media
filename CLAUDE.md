@@ -23,18 +23,31 @@ Changed 2026-12-07 after an audit of the last 50 posts: median reach 8 accounts 
 3 likes, 0 shares and 1 save in total. Posting 6-11 near-identical carousels a day taught Instagram that nobody
 engages. The page now publishes **one post per run, two a day**, and tests Reels against carousels.
 
+**Changed again 2026-12-13 (Roy approved the research "העולם בשקלים", project doc `globalnews/אסטרטגיית צמיחה אורגנית בישראל.md`):**
+the page becomes one daily series, **"העולם בשקלים"**: every post takes one world story (tech, AI, economy) and
+ends in one number in shekels, or one concrete effect on life in Israel. The real problem is 0 shares in ~50 posts;
+a number in shekels is the Israeli version of hook formula 23 ("a number a person can repeat at dinner gets sent on").
+
 The slot is the run time rounded to the hour: `YYYY-MM-DD_1300` or `YYYY-MM-DD_1900` (Israel date).
-- `_1300` reads the inbox of `_0800` and `_1300` of the same day and publishes **one Reel** (`"type": "reel"`).
-- `_1900` reads the inbox of `_1900` (plus still-fresh unused stories from today's earlier slots) and publishes **one carousel** (`"type": "single"`).
-- No summary carousel, no second single. Everything else in the digest is left out (list it as "not used" in the report).
+| Slot | Day (Israel) | Post | Notes |
+|---|---|---|---|
+| `_1300` | every day | **main Reel** (`"type": "reel"`), shared to the feed | inbox of `_0800` + `_1300` |
+| `_1900` | Sunday to Wednesday | **Trial Reel** on a second, different story (`"type": "reel"`, `"trial": true`) | inbox of `_1900` + unused fresh stories of today. Shown to non-followers first; no story frame. If Instagram rejects `trial_params`, the engine posts a normal Reel and `result.json` has `"trial": false` and a `note`: report it (it means the account is not eligible yet) |
+| `_1900` | Thursday | **weekly carousel "השבוע בשקלים"** (`"type": "single"`) | the dollar rate this week, fuel price, the latest CPI, and the 3 numbers of the week from this week's posts. Goal: saves, not reach |
+| `_1900` | Friday, Saturday | nothing | skip without a notification |
+- One post per run. No summary carousel. Everything else in the digest is left out (list it as "not used" in the report).
+- **Shekel rule:** choose the story whose effect can be turned into shekels most directly and honestly (price of a product in Israel, cost per family, per month, per salary...). Get the official dollar rate (בנק ישראל, שער יציג) of the day and any other number (CPI from הלמ"ס, fuel price from משרד האנרגיה) by web search from the official source, and put the calculation in `job.json` as `"calc": {"inputs": {...}, "sources": [...], "formula": "...", "result": "..."}` so it can be checked. Round honestly, say "בערך" when rounding. Never invent an Israeli effect the story does not support: if no honest shekel number exists, use the most concrete effect on life in Israel, and say so in the report.
+- **Test period 2026-12-13 to 2027-01-10:** no boosts (do not add posts to `ops/boosted.txt` as a reason to boost). Check points in the Sunday audit: day 14 (2026-12-27) and day 28 (2027-01-10), thresholds in the project doc (day 14: median skip rate ≤ 50%, median reach ≥ 25, at least 3 Reels with ≥ 1 share; day 28: median reach ≥ 40 or one Reel ≥ 3x median with shares, shares/1k > 10, follows/1k > 5; if day 28 median reach < 20 and < 3 shares in total, say plainly the angle failed and propose alternative A "סל השבוע").
+- **Still waiting on Roy (do not work around):** Hebrew voice-over (TTS provider account + secret + choosing the voice), checking Account Status in the app. Until the voice exists the Reels stay silent with burned-in text.
 
 For each enabled page with mode `news_carousels`:
 1. `git pull`. Read every `.txt` in the inbox folders above. Never invent content.
    **Empty inbox fallback (Roy, 2026-12-13):** if there is no text for the slot, do not skip. Find the story yourself with WebSearch: news from the last 24 hours only, in the page's topics (tech, AI, economy, things that hit the reader's wallet or daily life), at least two independent reliable sources per fact, same rules as below (no sports, no tragedies, no politicians, nothing already in history). If nothing passes verification, skip and say so. The report must state on its first line that the inbox was empty and the story was chosen by Claude, and notify Roy that the digest feed (`RUN###` commits) did not arrive.
 2. Read `history/<page>.md` (stories already published). Skip anything already covered.
-3. **Pick the one story** most likely to be sent to a friend: Instagram ranks on sends per reach. Prefer a direct effect on the reader's wallet or daily life, one big simple number, a real surprise, tech/AI/economy. Never sports or tragedies. Avoid politicians so the post stays boostable.
+3. **Pick the one story** most likely to be sent to a friend: Instagram ranks on sends per reach. Apply the shekel rule above first. Prefer a direct effect on the reader's wallet or daily life, one big simple number, a real surprise, tech/AI/economy. Never sports or tragedies. Avoid politicians so the post stays boostable.
 4. Follow the `hebrew-news-carousel` skill for verification and writing: verify every fact with web search, drop what is unverified or old news presented as new. Covers: hook of at most 8 words, a number or a question. Last slide: CTA + source line. No em dashes. Write "דולר", not $. Every caption ends with the follow line "עקבו אחרי @globalnews.il לחדשות מהעולם כל יום", placed after the source line and before the hashtags.
-   **Hook for both runs (added 2026-12-08):** pick the cover hook of the Reel *and* of the 19:00 carousel from one of the 26 formulas in the `ig-reel` skill's `hooks.json`, and name the formula id in the report. Load the `ig-reel` skill at 19:00 too, for the formulas only (the carousel keeps the `hebrew-news-carousel` layout).
+   **Caption (2026-12-13):** first line a short question; then the shekel number; Hebrew search keywords written naturally in the text (for example "מחיר הדלק", "בינה מלאכותית", "שער הדולר"); the source line; the follow line; then **exactly 2 topical hashtags** (hashtags do not add reach, they only say what the post is about). The closing ask is specific to a person ("שלחו למי שתדלק החודש", "תייגו את מי שקונה אייפון השנה"), never a generic "שתפו!" or "כתבו מה אתם חושבים".
+   **Hook for both runs (added 2026-12-08):** pick the cover hook of every Reel *and* of the Thursday carousel from one of the 26 formulas in the `ig-reel` skill's `hooks.json`, and name the formula id in the report. On Thursday load the `ig-reel` skill for the formulas only (the carousel keeps the `hebrew-news-carousel` layout).
    **Swipe file (added 2026-12-08):** before step 3, read `history/globalnews-swipe.md` if it exists (the output of the `ig-viral` skill, refreshed about monthly in a live session with Roy, because it needs his logged-in browser). Prefer the formulas it lists as over-indexing, and say in the report which one you used. If the file is missing or older than 45 days, say so in one line of the report. Never run `ig-viral` from a scheduled run: there is no browser here.
    **Virality rules (experiment from 2026-12-08, adapted from Ootto's `virality` skill; their evidence is one English AI account, medians over 2 months, no control. Re-check in the Sunday audit after 2 weeks):**
    - The cover hook talks to the reader ("אתם", "שלכם", "הכסף שלכם") rather than about the company, when the story allows it truthfully.
@@ -42,7 +55,7 @@ For each enabled page with mode `news_carousels`:
    - The first line of the caption already asks for a comment (a short question), not only the end.
    - No abstract photos: no robots, code screens, tunnels, gradients, generic "AI" art. The cover shows something the reader recognizes at once: a real product, place, logo or object from the story.
    - Rotate the angle and never use the same one twice in a row (record it in the history line as `angle:`): result first, contrarian, pain first, something breaks, self-proving.
-5. **For the Reel (13:00)** also follow the `ig-reel` skill's rules for the slides (the slides are the on-screen text of a silent video):
+5. **For every Reel (13:00, and the 19:00 Trial Reel)** also follow the `ig-reel` skill's rules for the slides (the slides are the on-screen text of a silent video):
    - Pick the hook from one of the 26 formulas in the skill's `hooks.json` and name the formula id in the report. The cover head is the on-screen hook: 6 words or fewer, a number in it when there is one.
    - 4-6 slides. One fact per slide, head of a few words, at most 2 short sub lines (each slide shows for 2.5-4 s).
    - Last slide: deliver what the hook promised, one single ask, and echo one word of the hook so the replay loops.
@@ -52,7 +65,7 @@ For each enabled page with mode `news_carousels`:
 7. Open every `candidates/sheet_<post>.jpg` and choose photos by the skill's photo rules (no wrong brands, no identifiable random faces, no wrong country, no dark covers, no photo reused in the same slot). The id is printed under each thumbnail. The subject of a cover photo must sit in the upper half of the frame.
 8. Write `jobs/<page>/<slot>/job.json`, append the published headline to `history/<page>.md`, commit, push.
 9. Wait for `result.json` with `"complete": true` (poll every 60 s, up to 30 min). Report to Roy: what was published (permalink), the hook formula, what was not used and why, sources, and any errors.
-10. **Sundays at 19:00**, after publishing: follow the `ig-audit` skill on `history/globalnews-stats.md` and `history/1paper-stats.md` (refreshed daily by the `insights` Action). Compare Reels vs carousels on reach, shares per 1k reach and saves per 1k reach, rank by outlier multiple over the page median, and say plainly when the sample is too small. Boosted posts (listed in `ops/boosted.txt`) are left out of the comparison.
+10. **Sundays at 19:00**, after publishing: follow the `ig-audit` skill on `history/globalnews-stats.md` and `history/1paper-stats.md` (refreshed daily by the `insights` Action). Compare main Reels vs Trial Reels vs the weekly carousel on reach, skip rate, average watch time, shares per 1k reach, saves per 1k reach and follows per 1k reach (the extra columns are filled for posts younger than 21 days; the file lists any metric the API does not give), check the test thresholds above on 2026-12-27 and 2027-01-10, rank by outlier multiple over the page median, and say plainly when the sample is too small. Boosted posts (listed in `ops/boosted.txt`) are left out of the comparison.
 
 Roy authorized automatic publishing without per-post approval for these scheduled runs (2026-10-22). Publishing rules from the skill still apply: only verified stories.
 
@@ -81,7 +94,7 @@ Collect 8-15 ids per post (2-4 queries), then write:
 ```json
 {"posts": {"single1_meta": [5668484, 34817075, 37732186], "summary": [10628030, 7567223]}}
 ```
-Post names: `reel_<slug>` (13:00) or `single1_<slug>` (19:00).
+Post names: `reel_<slug>` (13:00), `trial_<slug>` (19:00 Sunday to Wednesday) or `week_<slug>` (Thursday 19:00).
 
 ## job.json
 ```json
@@ -101,6 +114,8 @@ Post names: `reel_<slug>` (13:00) or `single1_<slug>` (19:00).
 ```
 - `photo` is a Pexels id that appears in `candidates.json` (its thumbnail was on a contact sheet). The CTA slide reuses the cover photo with `blur: 14`.
 - `"type"`: `"reel"` (rendered to an MP4 Reel, shared to the feed, cover = first slide), `"single"` (carousel) or `"summary"` (no longer used for globalnews).
+- `"trial": true` (reels only): publish as a Trial Reel (`trial_params` graduation `SS_PERFORMANCE`), not shared to the feed and no story frame; falls back to a normal Reel if Instagram refuses.
+- `"calc"`: the shekel calculation (inputs, sources, formula, result). Ignored by the engine, kept for checking.
 - 2-10 slides per post (4-6 for a reel). Caption under 2,200 characters, at most 5 hashtags.
 - Stories (automatic): the first slide of every reel or single, and every summary slide except the last (CTA).
 - Feed posts are published in the order of `posts`, then the stories.
