@@ -1,0 +1,83 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-13_1900",
+ "stories": false,
+ "posts": [
+  {
+   "name": "trial_memory_phones",
+   "type": "reel",
+   "trial": true,
+   "caption": "מתכננים לקנות טלפון חדש?\n\nלפי חברת המחקר IDC, המחיר הממוצע של סמארטפון בעולם צפוי להגיע ברבעון הנוכחי ל-736 דולר, עלייה של 42.1% לעומת לפני שנה. בשער היציג של בנק ישראל (3.326 שקלים לדולר) זה בערך 2,450 שקל, כ-725 שקל יותר מלפני שנה.\n\nהסיבה: מרכזי הנתונים של הבינה המלאכותית קונים כמויות עצומות של שבבי זיכרון. לפי IDC, מחירי שבבי DRAM עלו ב-47% ומחירי NAND ב-63% ברבעון השני של 2026 לבדו. חלק מהעלייה בממוצע נובע גם מכך שנמכרים פחות טלפונים זולים: IDC צופה כ-180 מיליון טלפונים מתחת ל-200 דולר ב-2027, לעומת 533 מיליון ב-2025.\n\nגם מחשבים: בארה\"ב מחירי המחשבים עלו ב-10.5% בשנה שהסתיימה בנובמבר, כמעט פי שלושה מהאינפלציה הכללית (3.7%). IDC לא צופה הקלה במחירי הזיכרון לפני המחצית השנייה של 2028.\n\nמחיר הטלפון, מחשב נייד חדש, שער הדולר: שלחו למי שמתכנן להחליף טלפון השנה.\n\nמקורות: IDC, הלשכה האמריקנית לסטטיסטיקה של העבודה (BLS), בנק ישראל\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#סמארטפונים #בינהמלאכותית",
+   "threads_text": "ה-AI מייקר לכם את הטלפון.\nלפי IDC, סמארטפון ממוצע בעולם צפוי לעלות ברבעון הזה 736 דולר, 42% יותר מלפני שנה: בערך 2,450 שקל, כ-725 שקל יותר.\nהסיבה: מרכזי נתונים של AI בולעים שבבי זיכרון. DRAM עלה 47% ו-NAND עלה 63% ברבעון אחד.\nגם מחשבים בארה\"ב: 10.5% יותר בשנה.\nIDC: הקלה לא לפני 2028.\nמקורות: IDC, BLS, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "idc_smartphone_asp_q4_2026_usd": 736,
+     "idc_asp_yoy_change": "+42.1%",
+     "boi_usd_ils_representative_rate_2026_12_11": 3.326
+    },
+    "sources": [
+     "https://appleworld.today/2026/12/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027-as-memory-crisis-deepens/",
+     "https://techpowerup.com/355499/pc-shipments-to-hit-their-lowest-level-since-2005-in-2027",
+     "https://www.bls.gov/news.release/cpi.t02.htm",
+     "https://mlq.ai/news/us-computer-prices-are-up-105-in-a-year-software-and-accessories-25/",
+     "https://www.boi.org.il/roles/markets/exchangerates/"
+    ],
+    "formula": "736 x 3.326 = 2,447.9 ILS; year-ago ASP = 736 / 1.421 = 517.9 USD x 3.326 = 1,722.7 ILS; difference = 725.3 ILS (same exchange rate for both, so the shekel/dollar move is excluded)",
+    "result": "Global average smartphone ~2,450 ILS in Q4 2026 (IDC forecast), about 725 ILS more than a year ago. Global average, not an Israeli retail price; part of the rise is mix (fewer sub-200 USD phones)."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 41075746,
+     "kicker": "סמארטפונים · מה שלא מספרים",
+     "head": "ה-AI מייקר לכם את הטלפון",
+     "sub": [
+      "טלפון ממוצע בעולם: בערך 725 שקל יותר"
+     ]
+    },
+    {
+     "photo": 38361204,
+     "head": "ה-AI בולע את שבבי הזיכרון",
+     "sub": [
+      "IDC: שבבי DRAM עלו 47% ברבעון",
+      "ושבבי NAND עלו 63%"
+     ]
+    },
+    {
+     "photo": 6115031,
+     "head": "736 דולר לטלפון ממוצע",
+     "sub": [
+      "תחזית IDC לרבעון הזה: 42% יותר",
+      "בערך 2,450 שקל בשער היציג"
+     ]
+    },
+    {
+     "photo": 33104417,
+     "head": "הטלפונים הזולים נעלמים",
+     "sub": [
+      "מתחת ל-200 דולר: 533 מיליון ב-2025",
+      "תחזית ל-2027: כ-180 מיליון בלבד"
+     ]
+    },
+    {
+     "photo": 26150617,
+     "head": "גם מחשבים: 10.5% יותר",
+     "sub": [
+      "מחירי המחשבים בארה\"ב, בשנה עד נובמבר",
+      "כמעט פי 3 מהאינפלציה הכללית"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 41075746,
+     "blur": 14,
+     "head": "טלפון זול יותר? לא לפני 2028",
+     "sub": [
+      "שלחו למי שמחליף טלפון השנה"
+     ],
+     "source": "מקורות: IDC, BLS, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
