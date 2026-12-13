@@ -29,7 +29,8 @@ The slot is the run time rounded to the hour: `YYYY-MM-DD_1300` or `YYYY-MM-DD_1
 - No summary carousel, no second single. Everything else in the digest is left out (list it as "not used" in the report).
 
 For each enabled page with mode `news_carousels`:
-1. `git pull`. Read every `.txt` in the inbox folders above. If there is no text, skip the page and say so in the report. Never invent content.
+1. `git pull`. Read every `.txt` in the inbox folders above. Never invent content.
+   **Empty inbox fallback (Roy, 2026-12-13):** if there is no text for the slot, do not skip. Find the story yourself with WebSearch: news from the last 24 hours only, in the page's topics (tech, AI, economy, things that hit the reader's wallet or daily life), at least two independent reliable sources per fact, same rules as below (no sports, no tragedies, no politicians, nothing already in history). If nothing passes verification, skip and say so. The report must state on its first line that the inbox was empty and the story was chosen by Claude, and notify Roy that the digest feed (`RUN###` commits) did not arrive.
 2. Read `history/<page>.md` (stories already published). Skip anything already covered.
 3. **Pick the one story** most likely to be sent to a friend: Instagram ranks on sends per reach. Prefer a direct effect on the reader's wallet or daily life, one big simple number, a real surprise, tech/AI/economy. Never sports or tragedies. Avoid politicians so the post stays boostable.
 4. Follow the `hebrew-news-carousel` skill for verification and writing: verify every fact with web search, drop what is unverified or old news presented as new. Covers: hook of at most 8 words, a number or a question. Last slide: CTA + source line. No em dashes. Write "דולר", not $. Every caption ends with the follow line "עקבו אחרי @globalnews.il לחדשות מהעולם כל יום", placed after the source line and before the hashtags.
