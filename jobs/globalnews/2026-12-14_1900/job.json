@@ -1,0 +1,89 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-14_1900",
+ "stories": false,
+ "posts": [
+  {
+   "name": "trial_fuel_tax",
+   "type": "reel",
+   "trial": true,
+   "caption": "כמה מהמיכל שלכם הולך בכלל לדלק?\n\nלפי משרד האנרגיה, מחיר הבנזין 95 בשירות עצמי בדצמבר הוא 7.61 שקלים לליטר. מתוכם 3.66 שקל הם מס בלו ו-1.16 שקל מע\"מ: 4.82 שקלים מסים, בערך 63% מהמחיר. הדלק עצמו, לפי המחיר בים התיכון, עולה 2.14 שקלים לליטר (28%), והשאר עלויות שיווק.\n\nבמיכל של 50 ליטר זה בערך 380 שקל, ומתוכם בערך 241 שקל מסים.\n\nלכן ירידה בעולם כמעט לא מורגשת בתחנה: בעדכון של דצמבר מחירי הבנזין הבינלאומיים ירדו בכ-27%, שער הדולר עלה בכ-5%, הנחה זמנית במס הבלו פקעה, ומחיר הדלק אצלנו ירד רק ב-24 אגורות.\n\nהיום פרסם ארגון OPEC את הדוח החודשי שלו: הוא הוריד שוב את תחזית צמיחת הביקוש לנפט ב-2026, ל-120 אלף חביות ביום בלבד. חבית ברנט נסחרה היום סביב 85 דולר, לעומת ממוצע של כ-95 דולר בנובמבר. מחיר הדלק של ינואר ייקבע בימים האחרונים של דצמבר, לפי מחירי הבנזין בעולם ושער הדולר. מס הבלו נשאר קבוע לליטר.\n\nשלחו למי שתדלק החודש.\n\nמקורות: משרד האנרגיה, OPEC דרך Reuters\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#מחירהדלק #דלק",
+   "threads_text": "63% ממחיר הדלק שלכם הם מסים.\nמשרד האנרגיה: ליטר בנזין 95 עולה בדצמבר 7.61 שקלים. מתוכם 3.66 בלו ו-1.16 מע\"מ. הדלק עצמו: 2.14.\nמיכל של 50 ליטר: בערך 380 שקל, מתוכם בערך 241 שקל מסים.\nבעולם הבנזין ירד בכ-27%, אצלנו רק 24 אגורות.\nמקורות: משרד האנרגיה, OPEC דרך Reuters",
+   "calc": {
+    "inputs": {
+     "price_95_self_service_dec_2026_ils_per_liter": 7.61,
+     "excise_blo_ils_per_liter": 3.66,
+     "vat_ils_per_liter": 1.16,
+     "cif_w_med_with_additions_ils_per_liter": 2.14,
+     "marketing_basket_ils_per_liter": 0.65,
+     "tank_liters_assumed": 50,
+     "intl_gasoline_change_dec_update": "-27%",
+     "usd_ils_change_dec_update": "+5%",
+     "pump_change_dec_update_agorot": -24
+    },
+    "sources": [
+     "https://www.gov.il/BlobFolder/news/fuel-december-2026/he/fuel-december-2026.pdf",
+     "https://www.iljournal.com/en/december-gasoline-price-cap/",
+     "https://www.auto.co.il/articles/car-news/local-news/gas-prices-december-2026/",
+     "https://www.cp24.com/news/world/2026/12/14/saudi-arabia-cuts-oil-production-sharply-in-november/",
+     "https://invezz.com/news/2026/12/14/oil-price-today-opec-cuts-2026-demand-growth-saudi-output-falls/"
+    ],
+    "formula": "taxes = 3.66 + 1.16 = 4.82 ILS/l; 4.82 / 7.61 = 63.3%; 50 l tank = 50 x 7.61 = 380.5 ILS; taxes per tank = 50 x 4.82 = 241 ILS; fuel itself = 2.14 / 7.61 = 28.1%",
+    "result": "About 63% of the December pump price is tax (excise + VAT): about 241 ILS of a ~380 ILS 50-liter tank. All inputs are from the Ministry of Energy breakdown, in shekels, so no exchange-rate conversion is used."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 20500733,
+     "kicker": "דלק · העולם בשקלים",
+     "head": "63% ממחיר הדלק שלכם: מסים",
+     "sub": [
+      "בערך 241 שקל ממיכל של 50 ליטר"
+     ]
+    },
+    {
+     "photo": 29370543,
+     "head": "מיכל מלא: בערך 380 שקל",
+     "sub": [
+      "50 ליטר בנזין 95 בשירות עצמי",
+      "7.61 שקלים לליטר בדצמבר"
+     ]
+    },
+    {
+     "photo": 27275198,
+     "head": "הדלק עצמו: 2.14 שקל",
+     "sub": [
+      "28% ממחיר הליטר",
+      "בלו 3.66 ומע\"מ 1.16 שקל"
+     ]
+    },
+    {
+     "photo": 6767962,
+     "head": "בעולם ירד 27%, אצלכם 3%",
+     "sub": [
+      "מחירי הבנזין בעולם, עדכון דצמבר",
+      "בתחנה: ירידה של 24 אגורות בלבד"
+     ]
+    },
+    {
+     "photo": 32357268,
+     "head": "היום: הנפט זול מנובמבר",
+     "sub": [
+      "ברנט סביב 85 דולר, מול 95 בממוצע",
+      "מחיר ינואר ייקבע בסוף החודש"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 20500733,
+     "blur": 14,
+     "head": "המסים נשארים גם כשהנפט יורד",
+     "sub": [
+      "שלחו למי שתדלק החודש"
+     ],
+     "source": "מקורות: משרד האנרגיה, OPEC דרך Reuters"
+    }
+   ]
+  }
+ ]
+}
