@@ -1,0 +1,83 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-15_1300",
+ "stories": true,
+ "posts": [
+  {
+   "name": "reel_skydive",
+   "type": "reel",
+   "caption": "הייתם נותנים ל-ChatGPT לשלוט במחשב שלכם?\n\nOpenAI השיקה אתמול את Skydive: מדברים אל המחשב, והבינה המלאכותית רואה את המסך, לוחצת, מקלידה ועוברת בין אפליקציות בזמן אמת. לפי OpenAI זה יותר מפי 10 מהר יותר מהשליטה הקודמת של ChatGPT במחשב. רוצים לעצור? מזיזים את העכבר או לוחצים פעמיים על Escape.\n\nכמה זה עולה בשקלים? Skydive זמין למנויי Pro. לפי TechCrunch, במנוי של 100 דולר בחודש (בערך 331 שקל לפי שער הדולר היציג של אתמול, 3.314) אפשר להפעיל אותו בערך 5 שעות בשבוע לפני שהמכסה נגמרת. זה בערך 15 שקל לשעה, אם כל המכסה הולכת ל-Skydive.\n\nבינתיים רק במק, באפליקציית ChatGPT. Windows בדרך. מנויי Pro באירופה (EEA), בבריטניה ובשוויץ לא מקבלים אותו בשלב הזה. ישראל לא ברשימת המוחרגות.\n\nמכירים מישהו שעובד על מק כל היום? שלחו לו.\n\nמקורות: OpenAI, TechCrunch, Al Jazeera, Decrypt\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#בינהמלאכותית #ChatGPT",
+   "threads_text": "העכבר החדש שלכם: הקול.\nOpenAI השיקה את Skydive: מדברים אל המק, וה-AI רואה את המסך, לוחצת ומקלידה. לפי OpenAI, יותר מפי 10 מהר יותר מהשליטה הקודמת של ChatGPT במחשב.\nמנוי של 100 דולר (בערך 331 שקל) נותן בערך 5 שעות בשבוע, לפי TechCrunch. בערך 15 שקל לשעה.\nרק במק בינתיים. אירופה, בריטניה ושוויץ מוחרגות.\nמקורות: OpenAI, TechCrunch, Al Jazeera",
+   "calc": {
+    "inputs": {
+     "pro_plan_usd_per_month": 100,
+     "boi_representative_rate_usd_ils_2026_12_14": 3.314,
+     "skydive_hours_per_week_on_100_usd_plan_per_techcrunch": 5,
+     "weeks_per_month": 4.33
+    },
+    "sources": [
+     "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315",
+     "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+     "https://www.aljazeera.com/economy/2026/12/15/openai-launches-ai-interface-for-controlling-computer-by-voice",
+     "https://decrypt.co/385095/openai-skydive-chatgpt-control-your-computer-real-time",
+     "https://www.mivzaklive.co.il/archives/1020084"
+    ],
+    "formula": "100 x 3.314 = 331.4 ILS/month; 5 h/week x 52/12 = 21.7 h/month; 331.4 / 21.7 = 15.3 ILS/hour",
+    "result": "About 331 ILS a month (before any VAT/card fees, not verified), about 15 ILS per hour of Skydive if the whole weekly allowance is spent on it. Hours figure is TechCrunch's (Decrypt also says ~5 h for the 100 USD tier); allowance is shared with ChatGPT and Codex."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 943596,
+     "kicker": "OpenAI · העולם בשקלים",
+     "head": "העכבר החדש שלכם: הקול",
+     "sub": [
+      "בערך 331 שקל בחודש"
+     ]
+    },
+    {
+     "photo": 20828488,
+     "head": "מדברים, והמחשב עושה",
+     "sub": [
+      "Skydive רואה את המסך, לוחץ ומקליד",
+      "באפליקציית ChatGPT למק"
+     ]
+    },
+    {
+     "photo": 129205,
+     "head": "יותר מפי 10 מהר יותר",
+     "sub": [
+      "מהשליטה הקודמת של ChatGPT במחשב",
+      "לפי OpenAI"
+     ]
+    },
+    {
+     "photo": 7151696,
+     "head": "בערך 15 שקל לשעה",
+     "sub": [
+      "מנוי של 100 דולר: בערך 5 שעות בשבוע",
+      "לפי TechCrunch, בשער 3.314"
+     ]
+    },
+    {
+     "photo": 218863,
+     "head": "בישראל? כנראה כן",
+     "sub": [
+      "הוחרגו: אירופה, בריטניה ושוויץ",
+      "רק במק. Windows בדרך"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 943596,
+     "blur": 14,
+     "head": "העכבר כבר לא חובה",
+     "sub": [
+      "שלחו למי שעובד על מק כל היום"
+     ],
+     "source": "מקורות: OpenAI, TechCrunch, Al Jazeera, Decrypt"
+    }
+   ]
+  }
+ ]
+}
