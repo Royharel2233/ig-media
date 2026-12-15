@@ -1,0 +1,79 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-15_1900",
+ "stories": false,
+ "posts": [
+  {
+   "name": "trial_irregular",
+   "type": "reel",
+   "trial": true,
+   "caption": "ידעתם שאת ה-AI שאתם משתמשים בו בודקים בתל אביב?\n\nIrregular, חברה ישראלית בת שלוש שנים, גייסה היום 200 מיליון דולר (בערך 670 מיליון שקל) לפי שווי של 1.5 מיליארד דולר: בערך 5 מיליארד שקל לפי השער היציג של היום. השווי עלה פי שלושה ויותר מהסבב הקודם, לפני כשנה ורבע.\n\nמה הם עושים? בונים סביבות סגורות שבהן מודלי בינה מלאכותית מתמודדים עם תרחישי תקיפת סייבר אמיתיים, כדי לבדוק אם הם יודעים למצוא חולשות ולתקוף, עוד לפני שהם יוצאים לציבור. בין הלקוחות: OpenAI, Anthropic, גוגל DeepMind ומטא, וגם ממשלות.\n\nבחברה עובדים יותר מ-60 איש, רובם בישראל. הגיוס בהובלת Greenoaks, ובהשתתפות Thrive Capital, Sequoia ו-Redpoint. הכסף ילך בעיקר לגיוס חוקרים ומפתחים ולכוח מחשוב.\n\nשלחו למי שעובד בסייבר.\n\nמקורות: כלכליסט, הודעת החברה, בנק ישראל\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#בינהמלאכותית #סייבר",
+   "threads_text": "5 מיליארד שקל לחברה שבודקת את ה-AI שלכם.\nIrregular מתל אביב גייסה 200 מיליון דולר (בערך 670 מיליון שקל) לפי שווי של 1.5 מיליארד דולר.\nהיא בודקת אם מודלי AI יודעים לתקוף במתקפות סייבר, לפני שהם יוצאים לציבור. לקוחות: OpenAI, Anthropic, גוגל DeepMind ומטא.\nיותר מ-60 עובדים, רובם בישראל.\nמקורות: כלכליסט, הודעת החברה, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "raise_usd": 200000000,
+     "valuation_usd": 1500000000,
+     "boi_representative_usd_ils_2026_12_15": 3.356
+    },
+    "sources": [
+     "https://www.calcalistech.com/ctechnews/article/peki3qp7w",
+     "https://www.newswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-front-1552597",
+     "https://www.boi.org.il/en/economic-roles/financial-markets/exchange-rates/"
+    ],
+    "formula": "200M x 3.356 = 671.2M ILS; 1.5B x 3.356 = 5.034B ILS",
+    "result": "Raise ~670M ILS, valuation ~5B ILS (rounded, 'בערך'). Israeli effect: Israeli company, 60+ staff mostly in Israel, hiring researchers and developers. Not a wallet effect."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 2002604,
+     "kicker": "AI · העולם בשקלים",
+     "head": "5 מיליארד שקל לבודקי ה-AI שלכם",
+     "sub": [
+      "חברה מתל אביב, בת שלוש שנים"
+     ]
+    },
+    {
+     "photo": 15940005,
+     "head": "מה הם עושים?",
+     "sub": [
+      "בודקים אם מודל AI יודע לתקוף",
+      "לפני שהוא יוצא לציבור"
+     ]
+    },
+    {
+     "photo": 17887854,
+     "head": "הלקוחות: OpenAI, Anthropic, גוגל ומטא",
+     "sub": [
+      "וגם ממשלות"
+     ]
+    },
+    {
+     "photo": 4033499,
+     "head": "גייסו היום כ-670 מיליון שקל",
+     "sub": [
+      "200 מיליון דולר, בהובלת Greenoaks",
+      "השווי עלה פי שלושה ויותר"
+     ]
+    },
+    {
+     "photo": 17291324,
+     "head": "יותר מ-60 עובדים, רובם בישראל",
+     "sub": [
+      "הכסף ילך לגיוס חוקרים ומפתחים"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 2002604,
+     "blur": 14,
+     "head": "5 מיליארד שקל על בטיחות AI",
+     "sub": [
+      "שלחו למי שעובד בסייבר"
+     ],
+     "source": "מקורות: כלכליסט, הודעת החברה, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
