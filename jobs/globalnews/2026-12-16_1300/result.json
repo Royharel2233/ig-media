@@ -1,0 +1,16 @@
+{
+ "done": {
+  "post:reel_beal": {
+   "media_id": "18003470555823187",
+   "permalink": "https://www.instagram.com/reel/DhAc1dqQSCS/",
+   "trial": false
+  },
+  "story:reel_beal:1": {
+   "media_id": "17916434646584186"
+  }
+ },
+ "errors": [
+  "threads:reel_beal: POST https://graph.threads.com/v1.0/me/threads_publish -> HTTP 400: b'{\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17949281553162076 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"A03yP9fD9_oPuj-vfXbrXrO\"}}'"
+ ],
+ "complete": false
+}
