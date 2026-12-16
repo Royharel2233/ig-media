@@ -1,0 +1,85 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-16_1900",
+ "stories": false,
+ "posts": [
+  {
+   "name": "trial_muse",
+   "type": "reel",
+   "trial": true,
+   "caption": "הייתם משלמים לוואטסאפ שיעשה לכם את הקניות?\n\nMeta השיקה היום בהודו את Muse, עוזר בינה מלאכותית שקונה, מזמין נסיעות ושולח מיילים בשבילכם, מתוך האפליקציה או ישר מוואטסאפ. לפני כל קנייה, הזמנה או מייל הוא מבקש אישור.\n\nכמה זה עולה? יש מסלול חינמי, ושני מסלולים בתשלום: 1,599 רופי בחודש, בערך 59 שקל, ו-8,999 רופי בחודש, בערך 330 שקל (לפי שער הדולר היציג של היום, 3.379). אלה מחירים בהודו. השקה בישראל לא הוכרזה.\n\nויש גם צד שני: לפי רויטרס, רק יומיים קודם עוזרי AI כלליים של חברות אחרות איבדו את הגישה לפלטפורמה העסקית של וואטסאפ בהודו וברוב השווקים האחרים. רגולטורים באיחוד האירופי ובברזיל בוחנים את המדיניות הזאת.\n\nשלחו למי שמנהל את כל החיים בוואטסאפ.\n\nגילוי נאות: הפוסט נכתב בעזרת Claude של Anthropic, מתחרה של Meta בתחום ה-AI.\n\nמקורות: Reuters, Quartz, The Next Web, בנק ישראל\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#בינהמלאכותית #וואטסאפ",
+   "threads_text": "עוזר AI בוואטסאפ: עד 330 שקל בחודש\nMeta השיקה היום בהודו את Muse, עוזר שקונה, מזמין נסיעות ושולח מיילים מתוך וואטסאפ. יש מסלול חינמי, ושני מסלולים: בערך 59 ובערך 330 שקל בחודש.\nיומיים קודם עוזרי AI של חברות אחרות איבדו גישה לפלטפורמה העסקית של וואטסאפ ברוב השווקים. האיחוד האירופי וברזיל בודקים.\nמקורות: Reuters, Quartz, The Next Web, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "muse_plan_low_inr": 1599,
+     "muse_plan_high_inr": 8999,
+     "reuters_fx_usd_inr": 92.0,
+     "muse_plan_low_usd_reuters": 17.38,
+     "muse_plan_high_usd_reuters": 97.82,
+     "boi_representative_rate_usd_ils_2026_12_16": 3.379
+    },
+    "sources": [
+     "https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938",
+     "https://qz.com/meta-muse-ai-agent-india-whatsapp-launch-121626",
+     "https://thenextweb.com/news/meta-muse-ai-agent-india-launch-whatsapp",
+     "https://www.mivzaklive.co.il/archives/1021097"
+    ],
+    "formula": "1,599 INR / 92 = 17.38 USD x 3.379 = 58.7 ILS; 8,999 INR / 92 = 97.82 USD x 3.379 = 330.5 ILS",
+    "result": "About 59 and about 330 ILS a month (rounded, 'בערך'). Indian prices converted; no Israeli launch announced, so this is a conversion, not an Israeli price."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 4132538,
+     "kicker": "Meta · העולם בשקלים",
+     "head": "עוזר AI בוואטסאפ: עד 330 שקל",
+     "sub": [
+      "בחודש. Meta השיקה אותו היום בהודו"
+     ]
+    },
+    {
+     "photo": 230544,
+     "head": "Muse קונה ומזמין בשבילכם",
+     "sub": [
+      "קניות, נסיעות ומיילים, ישר מוואטסאפ",
+      "מבקש אישור לפני כל קנייה"
+     ]
+    },
+    {
+     "photo": 6465163,
+     "head": "מסלול חינם, ושניים בתשלום",
+     "sub": [
+      "1,599 רופי: בערך 59 שקל בחודש",
+      "8,999 רופי: בערך 330 שקל בחודש"
+     ]
+    },
+    {
+     "photo": 46924,
+     "head": "והעוזרים של המתחרים?",
+     "sub": [
+      "איבדו גישה לפלטפורמה העסקית של וואטסאפ",
+      "בהודו וברוב השווקים, יומיים לפני ההשקה"
+     ]
+    },
+    {
+     "photo": 17614476,
+     "head": "אירופה וברזיל בודקות",
+     "sub": [
+      "רגולטורים בוחנים את המדיניות של Meta",
+      "השקה בישראל עוד לא הוכרזה"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 4132538,
+     "blur": 14,
+     "head": "330 שקל לעוזר בוואטסאפ?",
+     "sub": [
+      "שלחו למי שמנהל את כל החיים בוואטסאפ"
+     ],
+     "source": "מקורות: Reuters, Quartz, The Next Web, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
