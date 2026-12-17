@@ -1,0 +1,79 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-17_1300",
+ "stories": true,
+ "posts": [
+  {
+   "name": "reel_nvidia_trucks",
+   "type": "reel",
+   "caption": "איך מעלימים שבבים ב-670 מיליון שקל?\n\nהמשטרה בקליפורניה מצאה שבבי Nvidia בשווי של יותר מ-200 מיליון דולר בשתי משאיות גנובות. זה יותר מ-670 מיליון שקל, לפי שער הדולר היציג של אתמול (3.379).\n\nזה התחיל ב-9 בדצמבר: משאית גנובה ברחה בכביש המהיר באונטריו שבקליפורניה, והשוטרים עצרו אותה עם המטען. כוח משימה לגניבות מטען עקב אחרי שני רכבים שנסעו אחריה, ונגרר גנוב שני נמצא בפאלמדייל. שני גברים נעצרו והואשמו בגניבה חמורה.\n\nמה עוד לא ידוע? המשטרה לא אמרה איזה שבבים היו שם ולאן הם היו אמורים להגיע. שבבים כאלה הם הדלק של הבינה המלאכותית, ולכן הם שווים כל כך הרבה.\n\nשלחו למי שעובד בהובלות.\n\nמקורות: ABC News, AP, ABC7, בנק ישראל\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#שבבים #בינהמלאכותית",
+   "threads_text": "670 מיליון שקל בשבבים, במשאיות גנובות.\nהמשטרה בקליפורניה מצאה שבבי Nvidia בשווי של יותר מ-200 מיליון דולר בשתי משאיות גנובות. משאית אחת ברחה בכביש המהיר ונעצרה, נגרר שני נמצא בפאלמדייל, ושני גברים נעצרו.\nאיזה שבבים ולאן נסעו? המשטרה לא אמרה.\nמקורות: ABC News, AP, ABC7, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "recovered_value_usd_more_than": 200000000,
+     "boi_representative_rate_usd_ils_2026_12_16": 3.379
+    },
+    "sources": [
+     "https://abcnews.com/US/200-million-nvidia-chips-recovered-california-police/story?id=138968436",
+     "https://www.ksl.com/article/51652445/police-recover-an-estimated-200m-in-stolen-nvidia-chips-after-pursuing-a-fleeing-tractor-trailer",
+     "https://abc7news.com/story/2-arrested-200m-stolen-nvidia-chips-recovered-tractor-trailers-fontana-california/20168488/",
+     "https://www.boi.org.il/roles/markets/exchangerates/"
+    ],
+    "formula": "200,000,000 x 3.379 = 675,800,000 ILS",
+    "result": "More than ~676M ILS; written 'יותר מ-670 מיליון שקל' (police said 'more than $200 million'). Value converted to shekels; no effect on Israeli wallets, the story has no honest Israeli effect."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 28264496,
+     "kicker": "Nvidia · העולם בשקלים",
+     "head": "670 מיליון שקל בשבבים, במשאיות גנובות",
+     "sub": [
+      "שבבי Nvidia, לפי המשטרה בקליפורניה"
+     ]
+    },
+    {
+     "photo": 193667,
+     "head": "משאית גנובה ברחה בכביש המהיר",
+     "sub": [
+      "9 בדצמבר, אונטריו שבקליפורניה",
+      "השוטרים עצרו אותה עם המטען"
+     ]
+    },
+    {
+     "photo": 12727665,
+     "head": "ואחריה נסעו שני רכבים",
+     "sub": [
+      "כוח משימה לגניבות מטען עקב אחריהם"
+     ]
+    },
+    {
+     "photo": 6563903,
+     "head": "נגרר גנוב שני, בפאלמדייל",
+     "sub": [
+      "שני גברים נעצרו",
+      "הואשמו בגניבה חמורה"
+     ]
+    },
+    {
+     "photo": 2105927,
+     "head": "איזה שבבים? לא נמסר",
+     "sub": [
+      "המשטרה לא אמרה איזה דגם",
+      "וגם לא לאן הם היו אמורים להגיע"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 28264496,
+     "blur": 14,
+     "head": "670 מיליון שקל, בשתי משאיות",
+     "sub": [
+      "שלחו למי שעובד בהובלות"
+     ],
+     "source": "מקורות: ABC News, AP, ABC7, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
