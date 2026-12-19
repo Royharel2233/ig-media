@@ -1,0 +1,87 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-19_1300",
+ "stories": true,
+ "posts": [
+  {
+   "name": "reel_yen",
+   "type": "reel",
+   "caption": "טסים ליפן בקרוב?\n\n100,000 ין עולים היום כ-2,058 שקל. בסוף 2021 אותו סכום עלה כ-2,700 שקל. כלומר שער הין זול בערך ב-24% לישראלים.\n\nביום שישי בנק יפן העלה את הריבית ל-1.5%, הרמה הגבוהה מאז 1995. ובכל זאת הין נשאר חלש: כ-161 ין לדולר. גם השקל התחזק באותו יום, ושער הדולר היציג ירד ל-3.321.\n\nרגע לפני שמזמינים טיסה ליפן: המחירים ביפן עצמה עלו, ואינפלציית הליבה שם הגיעה ל-2.6% בנובמבר. אז החיסכון בפועל קטן מ-24%, והחישוב לא כולל עמלות המרה.\n\nשלחו למי שמתכנן טיול ליפן.\n\nמקורות: בנק ישראל (שער יציג 18.12), Reuters, Trading Economics, ValutaFX\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#יפן #שערהין",
+   "threads_text": "טסים ליפן? הין זול בערך ב-24%.\n100,000 ין עולים היום כ-2,058 שקל, לעומת כ-2,700 בסוף 2021.\nבנק יפן העלה ביום שישי את הריבית ל-1.5%, הגבוהה מאז 1995, אבל הין נשאר חלש: כ-161 ין לדולר.\nהמחירים ביפן עלו (אינפלציית ליבה 2.6%), אז החיסכון בפועל קטן יותר.\nמקורות: בנק ישראל, Reuters, Trading Economics, ValutaFX",
+   "calc": {
+    "inputs": {
+     "boi_rep_rate_ils_per_100_jpy_2026_12_18": 2.0579,
+     "ils_per_100_jpy_2021_12_31_valutafx": 2.7004,
+     "boi_rep_rate_usd_ils_2026_12_18": 3.321,
+     "boj_policy_rate_after_2026_12_18": 1.5,
+     "usd_jpy_2026_12_18_reuters": 161.3,
+     "japan_core_cpi_nov_2026_yoy_pct": 2.6
+    },
+    "sources": [
+     "https://en.globes.co.il/Finance/Currency/BigCurrency1_en.htm",
+     "https://www.mivzaklive.co.il/archives/1021764",
+     "https://www.valutafx.com/history/jpy-ils-2021-12-31",
+     "https://www.investing.com/news/economy-news/bank-of-japan-to-raise-rates-to-31year-high-signal-more-hikes-5093498",
+     "https://www.brecorder.com/news/40454314/yen-wavers-after-boj-delivers-expected-hike",
+     "https://www.koreatimes.co.kr/world/20261218/bank-of-japan-raises-rates-to-31-year-high-signals-more-hikes",
+     "https://tradingeconomics.com/japan/interest-rate/news/511284"
+    ],
+    "formula": "100,000 JPY x 2.0579/100 = 2,057.9 ILS (Dec 18 2026); 100,000 x 2.7004/100 = 2,700.4 ILS (Dec 31 2021); 1 - 2.0579/2.7004 = 23.8%",
+    "result": "~2,058 vs ~2,700 ILS per 100,000 yen; yen ~24% cheaper in shekels (written 'בערך ב-24%'). Exchange rate only: Japanese prices rose since 2021 and conversion fees are excluded, both stated in the post. 2021 figure is ValutaFX (not BOI)."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 29916084,
+     "kicker": "יפן · העולם בשקלים",
+     "head": "טסים ליפן? הין זול ב-24%",
+     "sub": [
+      "לעומת סוף 2021, למרות העלאת הריבית"
+     ]
+    },
+    {
+     "photo": 3408353,
+     "head": "100,000 ין = 2,058 שקל",
+     "sub": [
+      "בשער היציג של בנק ישראל, 18.12",
+      "בסוף 2021: כ-2,700 שקל"
+     ]
+    },
+    {
+     "photo": 5362202,
+     "head": "יפן העלתה ריבית ל-1.5%",
+     "sub": [
+      "הרמה הגבוהה מאז 1995",
+      "ההחלטה התקבלה ביום שישי"
+     ]
+    },
+    {
+     "photo": 29916107,
+     "head": "והין? עדיין חלש",
+     "sub": [
+      "כ-161 ין לדולר ביום ההחלטה",
+      "לפי הנגיד, הוא מייקר את היבוא"
+     ]
+    },
+    {
+     "photo": 2968446,
+     "head": "אבל ביפן המחירים עלו",
+     "sub": [
+      "אינפלציית ליבה 2.6% בנובמבר",
+      "אז החיסכון בפועל קטן יותר"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 29916084,
+     "blur": 14,
+     "head": "טסים ליפן? שלחו לשותף לטיול",
+     "sub": [
+      "100,000 ין: כ-2,058 שקל היום"
+     ],
+     "source": "מקורות: בנק ישראל, Reuters, Trading Economics, ValutaFX"
+    }
+   ]
+  }
+ ]
+}
