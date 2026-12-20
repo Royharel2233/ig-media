@@ -1,0 +1,88 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-20_1900",
+ "stories": false,
+ "posts": [
+  {
+   "name": "trial_bitcoin",
+   "type": "reel",
+   "trial": true,
+   "caption": "קניתם ביטקוין בתחילת השנה?\n\nמי ששם 10,000 שקל בביטקוין ב-31 בדצמבר 2025 מחזיק היום בערך 5,500 שקל.\n\nהביטקוין ירד מכ-87,500 דולר בסוף 2025 לכ-46,400 דולר היום, ירידה של כמעט חצי. לפי רויטרס, זו בדרך להיות השנה הגרועה שלו מאז 2022.\n\nומה עם שער הדולר? הוא עלה השנה מ-3.19 ל-3.32 שקל, וזה ריכך קצת את ההפסד בשקלים: בערך 45% במקום 47% בדולרים.\n\nועוד מספר: בין 30 באוקטובר ל-4 בדצמבר משקיעים משכו 8.2 מיליארד דולר מקרנות הביטקוין בארה\"ב.\n\nשלחו למי שקנה ביטקוין השנה.\n\nהחישוב: 10,000 שקל לפי שער 3.19 בסוף 2025, מחיר ביטקוין 87,474 דולר אז ו-46,400 דולר היום, שער יציג 3.321. הכל בערך, בלי עמלות, ומחיר הביטקוין זז כל הזמן. זה לא ייעוץ השקעות.\n\nמקורות: Reuters, Business Today, TheStreet, בנק ישראל\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#ביטקוין #קריפטו",
+   "threads_text": "10,000 שקל בביטקוין בסוף 2025? היום נשארו בערך 5,500.\nהביטקוין ירד מכ-87,500 לכ-46,400 דולר, כמעט חצי. לפי רויטרס, השנה הגרועה שלו מאז 2022.\nעליית הדולר מ-3.19 ל-3.32 שקל ריככה קצת: בערך 45% הפסד בשקלים.\nזה לא ייעוץ השקעות.\nמקורות: Reuters, Business Today, TheStreet, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "invested_ils": 10000,
+     "boi_usd_ils_2025_12_31": 3.19,
+     "btc_usd_2025_12_31": 87474.2,
+     "btc_usd_2026_12_20": 46400,
+     "boi_usd_ils_2026_12_18": 3.321,
+     "btc_ath_usd_oct_2025": 126200
+    },
+    "sources": [
+     "https://www.aol.com/articles/bitcoin-likely-remain-subdued-next-110143000.html",
+     "https://finance.yahoo.com/news/bitcoin-set-first-yearly-loss-200008007.html",
+     "https://www.thestreet.com/crypto/investing/2026-was-cryptos-worst-year-since-ftx-bitcoin-down-47",
+     "https://businesstoday.in/crypto/story/bitcoin-investors-face-over-400-billion-paper-losses-crypto-selloff-574477-2026-12-19",
+     "https://sundayguardianlive.com/business/bitcoin-price-today-december-20-2026-btc-trades-at-46379-4285-lakh-check-latest-bitcoin-price-in-usd-and-inr-market-trends-price-snapshot-more-338693/",
+     "https://info.cap.co.il/exchange-rates/usd/2025/",
+     "https://www.bizportal.co.il/forex/news/article/20052534"
+    ],
+    "formula": "10,000 / 3.19 = 3,134.8 USD; / 87,474.2 = 0.03584 BTC; x 46,400 = 1,662.8 USD; x 3.321 = 5,522 ILS; ILS change -44.8%; USD change 46,400/87,474.2-1 = -47.0%; from ATH 46,400/126,200-1 = -63%",
+    "result": "About 5,500 ILS left of 10,000 (about -45% in shekels vs about -47% in dollars). No fees, bitcoin price moves constantly; 3.19 is the end-of-December 2025 close quoted by cap.co.il and Bizportal (BOI data)."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 14832163,
+     "kicker": "ביטקוין · העולם בשקלים",
+     "head": "10,000 שקל בביטקוין? נשארו 5,500",
+     "sub": [
+      "למי שקנה בסוף 2025"
+     ]
+    },
+    {
+     "photo": 5980888,
+     "head": "כמעט חצי מהערך נמחק",
+     "sub": [
+      "מכ-87,500 דולר בסוף 2025",
+      "לכ-46,400 דולר היום"
+     ]
+    },
+    {
+     "photo": 5466790,
+     "head": "הדולר ריכך קצת את המכה",
+     "sub": [
+      "הדולר עלה מ-3.19 ל-3.32 שקל",
+      "בשקלים: בערך 45% הפסד, לא 47%"
+     ]
+    },
+    {
+     "photo": 38984864,
+     "head": "יותר מ-60% מתחת לשיא",
+     "sub": [
+      "השיא: כ-126,000 דולר באוקטובר 2025"
+     ]
+    },
+    {
+     "photo": 164527,
+     "head": "8.2 מיליארד דולר יצאו",
+     "sub": [
+      "מקרנות הביטקוין בארה\"ב",
+      "בין 30 באוקטובר ל-4 בדצמבר"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 14832163,
+     "blur": 14,
+     "head": "10,000 שקל הפכו ל-5,500",
+     "sub": [
+      "שלחו למי שקנה ביטקוין השנה",
+      "זה לא ייעוץ השקעות"
+     ],
+     "source": "מקורות: Reuters, Business Today, TheStreet, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
