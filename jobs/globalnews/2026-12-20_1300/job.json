@@ -1,0 +1,85 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-20_1300",
+ "stories": true,
+ "posts": [
+  {
+   "name": "reel_skydive",
+   "type": "reel",
+   "caption": "יש לכם ChatGPT Plus?\n\nעד 2 בינואר אתם מקבלים בחינם עד שעה בשבוע של Skydive, כלי הבינה המלאכותית של OpenAI שרואה את המסך, מזיז את העכבר ומקליד בשבילכם. עד עכשיו הוא היה רק במנוי Pro של 100 דולר בחודש, בערך 332 שקל לפי שער הדולר היציג. מנוי Plus עולה 20 דולר, בערך 66 שקל.\n\nמה חדש: Skydive הגיע גם לאפליקציית ChatGPT לווינדוס, לא רק למק. השעה החינמית לא נספרת במכסת השימוש הרגילה.\n\nשימו לב: המבצע לא זמין באיחוד האירופי, בבריטניה ובשווייץ. כשהוא נגמר, הגישה נעלמת גם אם נשארו לכם דקות.\n\nמכירים מישהו שמשלם על פלוס? שלחו לו לפני 2 בינואר.\n\nמקורות: OpenAI (חשבון ChatGPT ב-X), Digital Trends, Neowin, MLQ, בנק ישראל (שער יציג 18.12)\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#בינהמלאכותית #ChatGPT",
+   "threads_text": "מנויי ChatGPT Plus: שעה חינם בשבוע עד 2 בינואר.\nSkydive, הכלי של OpenAI שרואה את המסך, מזיז את העכבר ומקליד בשבילכם, היה עד עכשיו רק במנוי Pro של 100 דולר (בערך 332 שקל) ורק במק.\nעכשיו הוא גם בווינדוס, ומנויי Plus (20 דולר, בערך 66 שקל) מקבלים עד שעה בשבוע בחינם. לא זמין באירופה, בבריטניה ובשווייץ.\nמקורות: OpenAI, Digital Trends, Neowin, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "boi_rep_rate_usd_ils_2026_12_18": 3.321,
+     "chatgpt_pro_100_usd_month": 100,
+     "chatgpt_plus_usd_month": 20,
+     "free_skydive_hours_per_week_plus": 1,
+     "promo_end": "2027-01-02 10:00 PT"
+    },
+    "sources": [
+     "https://x.com/ChatGPT/status/2134029835479499198",
+     "https://www.digitaltrends.com/computing/chatgpt-skydive-has-landed-on-windows-and-chatgpt-plus-users-are-also-getting-a-brief-taste-for-free/",
+     "https://www.neowin.net/news/openai-brings-chatgpts-skydive-to-windows-offers-free-access-to-plus-users/",
+     "https://mlq.ai/news/openai-brings-skydive-to-windows-and-gives-plus-users-a-free-hour-a-week/",
+     "https://en.globes.co.il/Finance/Currency/BigCurrency1_en.htm",
+     "https://www.mivzaklive.co.il/archives/1021764"
+    ],
+    "formula": "100 USD x 3.321 = 332.1 ILS (Pro 100, previously the only consumer plan with Skydive); 20 USD x 3.321 = 66.4 ILS (Plus)",
+    "result": "Pro ~332 ILS/month vs Plus ~66 ILS/month; Plus gets up to 1 h/week of Skydive free until Jan 2. Prices before any Israeli VAT; rate is BOI Dec 18 (latest published). Not claimed to equal Pro value: Pro 100 includes 5 h/week."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 16245252,
+     "kicker": "ChatGPT · העולם בשקלים",
+     "head": "מנויי פלוס: שעה חינם עד 2.1",
+     "sub": [
+      "ChatGPT שולט במחשב בשבילכם"
+     ]
+    },
+    {
+     "photo": 36513381,
+     "head": "רואה את המסך ולוחץ בשבילכם",
+     "sub": [
+      "מזיז עכבר ומקליד, בקול או בכתב",
+      "קוראים לזה Skydive"
+     ]
+    },
+    {
+     "photo": 16037279,
+     "head": "עד עכשיו: רק ב-332 שקל",
+     "sub": [
+      "מנוי Pro של 100 דולר בחודש",
+      "ורק במק"
+     ]
+    },
+    {
+     "photo": 5386485,
+     "head": "פלוס, כ-66 שקל: שעה בשבוע",
+     "sub": [
+      "עכשיו גם בווינדוס וגם במק",
+      "לא נספר במכסת השימוש"
+     ]
+    },
+    {
+     "photo": 760718,
+     "head": "ב-2 בינואר זה נגמר",
+     "sub": [
+      "גם אם נשארו לכם דקות",
+      "לא זמין באירופה, בבריטניה ובשווייץ"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 16245252,
+     "blur": 14,
+     "head": "שעה חינם? שלחו למנוי פלוס",
+     "sub": [
+      "עדכנו את אפליקציית ChatGPT למחשב"
+     ],
+     "source": "מקורות: OpenAI, Digital Trends, Neowin, MLQ, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
