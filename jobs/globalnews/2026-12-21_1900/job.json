@@ -1,0 +1,91 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-21_1900",
+ "stories": false,
+ "posts": [
+  {
+   "name": "trial_gold",
+   "type": "reel",
+   "trial": true,
+   "caption": "יש לכם זהב במגירה?\n\nהזהב בשרשרת של 10 גרם, 14 קראט, שווה היום בערך 2,270 שקל. בסוף ינואר, כשמחיר הזהב היה בשיא, הוא היה שווה בערך 3,140 שקל. ירידה של בערך 870 שקל.\n\nלמה מחיר הזהב יורד? לפי רויטרס, השווקים מצפים שהריבית בארה\"ב תמשיך לעלות, והדולר חזק. זהב לא משלם ריבית, אז הוא פחות מושך כשהריבית גבוהה. הזהב ירד השנה ביותר מ-15.5% בדולרים, בדרך לשנה החלשה שלו מאז 2013.\n\nהחישוב: אונקיה ב-5,405 דולר (מחיר סגירה, 29.1) מול 3,635 דולר היום בצהריים. שער הדולר: בערך 3.09 שקל אז, 3.327 היום (שער יציג). 14 קראט = 58.5% זהב. זה שווי הזהב בלבד, לא המחיר בחנות ולא מה שיציעו לכם במכירה. המחיר זז כל הזמן. זה לא ייעוץ השקעות.\n\nמכירים מישהו ששומר זהב במגירה?\n\nמקורות: Reuters (דרך Kitco), GoldPrice.com, CAP, בנק ישראל\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#זהב #כלכלה",
+   "threads_text": "הזהב בשרשרת של 10 גרם, 14 קראט, איבד בערך 870 שקל מאז השיא בינואר: מבערך 3,140 לבערך 2,270 שקל.\nלפי רויטרס, הזהב בדרך לשנה החלשה שלו מאז 2013, כי השווקים מצפים לעוד העלאות ריבית בארה\"ב.\nזה שווי הזהב בלבד, לא מחיר בחנות. זה לא ייעוץ השקעות.\nמקורות: Reuters, GoldPrice.com, CAP, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "gold_usd_oz_2026_01_29_close": 5405.0,
+     "usd_ils_2026_01_29_cap": 3.086,
+     "usd_ils_2026_01_29_valutafx": 3.0943,
+     "gold_spot_usd_oz_2026_12_21_1256gmt": 3635.23,
+     "boi_usd_ils_2026_12_21": 3.327,
+     "grams_per_troy_oz": 31.1035,
+     "fineness_14k": 0.585,
+     "chain_grams": 10
+    },
+    "sources": [
+     "https://www.kitco.com/news/off-the-wire/2026-12-21/gold-falls-hawkish-fed-rate-outlook-ahead-us-inflation-data",
+     "https://goldprice.com/gold-price-today/2026-01-29",
+     "https://info.cap.co.il/exchange-rates/usd/2026-01/",
+     "https://www.valutafx.com/history/usd-ils-2026",
+     "https://www.boi.org.il/roles/markets/exchangerates/usdollar/",
+     "https://central-metals.com/market-prices/gold"
+    ],
+    "formula": "price x rate / 31.1035 x 0.585 x 10. Jan 29: 3,137 (CAP) to 3,146 (ValutaFX) ILS. Dec 21: 2,275 ILS (2,268 at 226.76 ILS/g 14K, central-metals 18:55)",
+    "result": "~3,140 -> ~2,270 ILS, about -870 ILS (-28%). Metal value only, not retail or buy-back price. The Jan 29 exchange rate is from CAP/ValutaFX, not confirmed as the BOI representative rate. Closing price used; Reuters intraday peak was ~5,594.82."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 9634289,
+     "kicker": "זהב · העולם בשקלים",
+     "head": "הזהב במגירה שלכם איבד 870 שקל",
+     "sub": [
+      "בערך, בשרשרת 14 קראט של 10 גרם",
+      "מאז השיא בינואר"
+     ]
+    },
+    {
+     "photo": 36136152,
+     "head": "בינואר: בערך 3,140 שקל",
+     "sub": [
+      "שווי הזהב בשרשרת, בלי עיצוב ורווח",
+      "אונקיה נסגרה ב-5,405 דולר"
+     ]
+    },
+    {
+     "photo": 12155925,
+     "head": "היום: בערך 2,270 שקל",
+     "sub": [
+      "ירידה של בערך 28%",
+      "אונקיה: כ-3,635 דולר"
+     ]
+    },
+    {
+     "photo": 8442318,
+     "head": "למה? הריבית בארה\"ב",
+     "sub": [
+      "זהב לא משלם ריבית",
+      "השווקים מצפים לעוד העלאות"
+     ]
+    },
+    {
+     "photo": 7679824,
+     "head": "בדרך לשנה החלשה מאז 2013",
+     "sub": [
+      "יותר מ-15.5% ירידה השנה, בדולרים",
+      "לפי Reuters"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 9634289,
+     "blur": 14,
+     "head": "הזהב במגירה: מינוס 870 שקל",
+     "sub": [
+      "מכירים מישהו ששומר זהב במגירה?",
+      "זה לא ייעוץ השקעות"
+     ],
+     "source": "מקורות: Reuters, GoldPrice.com, CAP, בנק ישראל. שווי הזהב בלבד, לא מחיר בחנות"
+    }
+   ]
+  }
+ ]
+}
