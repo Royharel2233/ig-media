@@ -4,10 +4,14 @@
    "media_id": "18134900836695557",
    "permalink": "https://www.instagram.com/reel/DhLY__tJjlP/",
    "trial": true
+  },
+  "threads:trial_bitcoin": {
+   "media_id": "18113695754566489",
+   "permalink": "https://www.threads.com/@globalnews.il/post/DhNUvloHDNi"
   }
  },
  "errors": [
   "threads:trial_bitcoin: POST https://graph.threads.com/v1.0/me/threads_publish -> HTTP 400: b'{\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17950142487162076 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"A4p_pJmxhH4NgjILAORyptF\"}}'"
  ],
- "complete": false
+ "complete": true
 }
