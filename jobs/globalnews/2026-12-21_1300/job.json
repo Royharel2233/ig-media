@@ -1,0 +1,85 @@
+{
+ "page": "globalnews",
+ "slot": "2026-12-21_1300",
+ "stories": true,
+ "posts": [
+  {
+   "name": "reel_chips",
+   "type": "reel",
+   "caption": "כמה שווה דקה אחת של שבבים?\n\nבערך 4.5 מיליון שקל. זה הקצב שבו דרום קוריאה ייצאה שבבים ב-20 הימים הראשונים של דצמבר, ביום ובלילה. בסך הכול: 39.27 מיליארד דולר, בערך 130 מיליארד שקל לפי שער הדולר היציג.\n\nזה פי 3.4 מאותה תקופה לפני שנה, ושיא ל-20 הימים הראשונים של חודש כלשהו. השבבים הם כבר 49.8% מכל הייצוא של המדינה.\n\nומה זה קשור אליכם? שבבי זיכרון נמצאים בכל טלפון ומחשב, ולפי Counterpoint חלק מרכיבי הזיכרון לטלפונים התייקרו ביותר מ-350% בשנה (נתוני הרבעון השלישי).\n\nהחישוב: 39.27 מיליארד דולר כפול 3.321 שקל, חלקי 28,800 דקות. נתוני הייצוא ראשוניים.\n\nמכירים מישהו שמחכה שהטלפונים יוזלו?\n\nמקורות: המכס הקוריאני דרך Korea Herald, JoongAng Daily ו-Seoul Economic Daily; Counterpoint דרך Business Standard; בנק ישראל (שער יציג 18.12)\nעקבו אחרי @globalnews.il לחדשות מהעולם כל יום\n\n#שבבים #כלכלה",
+   "threads_text": "בערך 4.5 מיליון שקל בכל דקה: זה הקצב שבו דרום קוריאה ייצאה שבבים ב-20 הימים הראשונים של דצמבר.\nסך הכול 39.27 מיליארד דולר, בערך 130 מיליארד שקל. פי 3.4 מלפני שנה, וכמעט חצי מכל הייצוא של המדינה.\nנתונים ראשוניים.\nמקורות: המכס הקוריאני, Korea Herald, JoongAng Daily, בנק ישראל",
+   "calc": {
+    "inputs": {
+     "korea_chip_exports_usd_dec_1_20_2026": 39270000000.0,
+     "boi_rep_rate_usd_ils_2026_12_18": 3.321,
+     "calendar_days": 20,
+     "minutes": 28800,
+     "yoy_pct": 237.3,
+     "share_pct": 49.8
+    },
+    "sources": [
+     "https://www.koreaherald.com/article/10976080",
+     "https://www.koreajoongangdaily.com/business/chip-boom-drives-record-december-exports/13032805",
+     "https://en.sedaily.com/economy/2026/12/21/koreas-dec-1-20-exports-hit-record-789-billion-chips-498",
+     "https://www.business-standard.com/technology/tech-news/consumer-electronics-in-2026-how-rising-hardware-costs-reshaped-the-market-126121600885_1.html",
+     "https://www.mivzaklive.co.il/archives/1021764"
+    ],
+    "formula": "39.27B USD x 3.321 = 130.4B ILS; / (20 days x 1,440 min) = 4.53M ILS per minute; 1 + 2.373 = 3.37x a year earlier",
+    "result": "~4.5M ILS per minute (calendar average incl. nights and weekends). Currency conversion, not an effect on Israel. BOI Dec 18 is the latest published rate; export data preliminary."
+   },
+   "slides": [
+    {
+     "kind": "cover",
+     "photo": 40933989,
+     "kicker": "שבבים · העולם בשקלים",
+     "head": "בערך 4.5 מיליון שקל. כל דקה",
+     "sub": [
+      "זה ייצוא השבבים של דרום קוריאה"
+     ]
+    },
+    {
+     "photo": 31414675,
+     "head": "130 מיליארד שקל ב-20 יום",
+     "sub": [
+      "בערך. במקור: 39.27 מיליארד דולר",
+      "1 עד 20 בדצמבר, נתונים ראשוניים"
+     ]
+    },
+    {
+     "photo": 33659914,
+     "head": "פי 3.4 מלפני שנה",
+     "sub": [
+      "שיא ל-20 הימים הראשונים של חודש",
+      "לפי המכס הקוריאני"
+     ]
+    },
+    {
+     "photo": 28215391,
+     "head": "כמעט חצי מהייצוא: שבבים",
+     "sub": [
+      "49.8% מכל מה שהמדינה מייצאת",
+      "לפני שנה: בערך 27%"
+     ]
+    },
+    {
+     "photo": 31862950,
+     "head": "ובטלפון שלכם? הזיכרון התייקר",
+     "sub": [
+      "חלק מהרכיבים: יותר מ-350% בשנה",
+      "לפי Counterpoint, רבעון שלישי"
+     ]
+    },
+    {
+     "kind": "cta",
+     "photo": 40933989,
+     "blur": 14,
+     "head": "כל דקה: בערך 4.5 מיליון שקל",
+     "sub": [
+      "מכירים מישהו שמחכה שהטלפונים יוזלו?"
+     ],
+     "source": "מקורות: Korea Herald, JoongAng Daily, Seoul Economic Daily, Business Standard, בנק ישראל"
+    }
+   ]
+  }
+ ]
+}
